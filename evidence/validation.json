@@ -81,5 +81,12 @@
     "Bounded POST body is consumed before origin/header rejection to avoid Windows TCP reset.",
     "Shared output-edge state, explicit duration/input labels and extrema-aware voltage axis keep views aligned with native records."
   ],
-  "finalized_utc": "2026-11-30T03:40:11.113446+00:00"
+  "finalized_utc": "2026-11-30T03:40:11.113446+00:00",
+  "cancellation_followup": {
+    "recorded_utc": "2026-11-30T04:18:27.651615+00:00",
+    "python_tests_passed": 25,
+    "node_tests_passed": 20,
+    "actual_http_sqlite_proof": "evidence/cancellation-race-verification.json",
+    "browser_scope": "Hosted harness updated, not locally executed; prior actual local captures remain bound to their retained client bytes."
+  }
 }

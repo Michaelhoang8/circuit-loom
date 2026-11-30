@@ -16,6 +16,7 @@ const state = {
   listSerial: 0,
   cursor: 360,
   activeJob: null,
+  cancellingTarget: null,
 };
 const colors = {
   grid: '#353c30',
@@ -37,7 +38,11 @@ async function api(path, value) {
         },
   );
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  if (!response.ok) {
+    const error = new Error(data.error || `HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 function message(text) {
@@ -479,7 +484,8 @@ async function refresh() {
   runRows();
   if (!state.run && rows.length) await chooseRun(rows[0].id);
   const active = rows.find((row) => row.id === state.activeJob);
-  $('cancel').disabled = !active || !['queued', 'running'].includes(active.status);
+  $('cancel').disabled =
+    !active || !['queued', 'running'].includes(active.status) || state.cancellingTarget !== null;
   if (active) {
     $('job-feedback').textContent = ['completed', 'review'].includes(active.status)
       ? `Terminal evidence verified: ${active.status}.`
@@ -493,6 +499,38 @@ function selectEdge(edge) {
   state.edge = edge;
   if (state.zoom !== 'all') state.zoom = edge;
   render();
+}
+async function cancelActiveRun() {
+  const target = state.activeJob;
+  if (!target || state.cancellingTarget !== null) return;
+  state.cancellingTarget = target;
+  $('cancel').disabled = true;
+  $('job-feedback').textContent = 'Requesting cancellation…';
+  try {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      // Keep the user's intent bound to this run, even if selection changes.
+      const current = await api(`/api/runs/${target}/state`);
+      if (!['queued', 'running'].includes(current.status)) {
+        await refresh();
+        return;
+      }
+      try {
+        await api(`/api/runs/${target}/cancel`, { revision: current.revision });
+        await refresh();
+        return;
+      } catch (error) {
+        // Claiming a queued run can advance its revision between GET and POST.
+        // Re-observe the same target; never retry network errors or other statuses.
+        if (error.status !== 409 || attempt === 2) throw error;
+      }
+    }
+  } catch (error) {
+    if (state.activeJob === target) $('job-feedback').textContent = error.message;
+  } finally {
+    state.cancellingTarget = null;
+    const active = state.runs.find((row) => row.id === state.activeJob);
+    $('cancel').disabled = !active || !['queued', 'running'].includes(active.status);
+  }
 }
 function setView(view) {
   state.view = view;
@@ -581,17 +619,7 @@ $('run-form').onsubmit = async (event) => {
     $('submit').disabled = false;
   }
 };
-$('cancel').onclick = async () => {
-  const row = state.runs.find((item) => item.id === state.activeJob);
-  if (!row) return;
-  $('cancel').disabled = true;
-  try {
-    await api(`/api/runs/${row.id}/cancel`, { revision: row.revision });
-    await refresh();
-  } catch (error) {
-    $('job-feedback').textContent = error.message;
-  }
-};
+$('cancel').onclick = cancelActiveRun;
 new ResizeObserver(draw).observe($('wave').parentElement);
 try {
   await document.fonts.ready;

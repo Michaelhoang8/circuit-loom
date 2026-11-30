@@ -18,3 +18,4 @@ evidence/browser-native/** -text -whitespace
 evidence/ui-before-pin-label/** -text -whitespace
 evidence/browser/** -text -whitespace
 evidence/ui-before-voltage-axis/** -text -whitespace
+evidence/ui-before-cancel-race/** -text -whitespace

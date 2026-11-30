@@ -1,0 +1,18 @@
+Circuit Loom bounded SKY130 characterization
+.option scale=1e-6 reltol=1e-5 abstol=1e-13 vntol=1e-7
+.temp 25
+.include "../models/pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice"
+.include "../models/pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice"
+.include "../models/pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice"
+.include "../models/pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__tt.pm3.spice"
+.include "../models/hd/cells/nand2/sky130_fd_sc_hd__nand2_1.spice"
+Vdd vdd 0 1.8
+Vin a 0 PWL(0 0 1n 0 1.1e-09 1.8 4n 1.8 4.1e-09 0 8n 0)
+Xcell a vdd 0 0 vdd vdd y sky130_fd_sc_hd__nand2_1
+Cload y 0 3f
+.tran 5e-12 8e-09 0 5e-12
+.measure tran delay_fall TRIG v(a) VAL=0.9 RISE=1 TARG v(y) VAL=0.9 FALL=1
+.measure tran delay_rise TRIG v(a) VAL=0.9 FALL=1 TARG v(y) VAL=0.9 RISE=1
+.measure tran transition_fall TRIG v(y) VAL=1.62 FALL=1 TARG v(y) VAL=0.18 FALL=1
+.measure tran transition_rise TRIG v(y) VAL=0.18 RISE=1 TARG v(y) VAL=1.62 RISE=1
+.end

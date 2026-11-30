@@ -1,0 +1,378 @@
+{
+  "run_id": 46349901642,
+  "url": "https://github.com/Michaelhoang8/circuit-loom/actions/runs/46349901642",
+  "head_sha": "7cd2eb9be51499d9c761d0fdfd074cf6ca8c68fb",
+  "scope": "Linux and Windows native qualification passed. Browser workflow failed when a queued-to-running revision change rejected cancellation; original failure recording, screenshots and workspace retained unchanged. This is not a successful browser workflow. The earlier successful Windows artifact is retained in 46349077603; this run retains Linux and failed browser artifacts.",
+  "jobs": [
+    {
+      "id": 141620786875,
+      "name": "native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46349901642,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-dev.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y build-essential bison flex",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/bootstrap.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/qualify.py --output runtime/ci/grid",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_reference.py --run runtime/ci/grid --output runtime/ci/grid-oracle.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python scripts/qualify_extended.py --grid runtime/ci/grid --output runtime/ci/extended",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run python scripts/verify_liberty.py --run runtime/ci/grid --output runtime/ci/liberty.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python scripts/verify_mutations.py --run runtime/ci/grid --output runtime/ci/mutations.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run python scripts/verify_lifecycle.py --output runtime/ci/lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    },
+    {
+      "id": 141620787151,
+      "name": "native (windows-2025)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46349901642,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-dev.txt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y build-essential bison flex",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/bootstrap.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/qualify.py --output runtime/ci/grid",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_reference.py --run runtime/ci/grid --output runtime/ci/grid-oracle.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run python scripts/qualify_extended.py --grid runtime/ci/grid --output runtime/ci/extended",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run python scripts/verify_liberty.py --run runtime/ci/grid --output runtime/ci/liberty.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python scripts/verify_mutations.py --run runtime/ci/grid --output runtime/ci/mutations.json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run python scripts/verify_lifecycle.py --output runtime/ci/lifecycle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29
+        }
+      ]
+    },
+    {
+      "id": 141622262808,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_id": 46349901642,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run python -m pip install -r requirements-dev.txt playwright==1.58.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run sudo apt-get update && sudo apt-get install -y build-essential bison flex",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python scripts/bootstrap.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_browser.py --output runtime/browser",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/cache@v4",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15346241674,
+      "name": "actual-browser-workflow",
+      "size_in_bytes": 14813958,
+      "url": "https://api.github.com/repos/Michaelhoang8/circuit-loom/actions/artifacts/15346241674",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/circuit-loom/actions/artifacts/15346241674/zip",
+      "expired": false,
+      "created_at": "2026-11-30T04:05:23Z",
+      "expires_at": "2026-12-30T04:05:21Z",
+      "updated_at": "2026-11-30T04:05:23Z",
+      "digest": "sha256:506f9b027c529daf05c05ebd0786a55e760175ee5ceb6362ca816b18baf375ec",
+      "workflow_run": {
+        "id": 46349901642,
+        "repository_id": 1456161582,
+        "head_repository_id": 1456161582,
+        "head_branch": "main",
+        "head_sha": "7cd2eb9be51499d9c761d0fdfd074cf6ca8c68fb"
+      }
+    },
+    {
+      "id": 15345817805,
+      "name": "native-characterization-Linux",
+      "size_in_bytes": 29644421,
+      "url": "https://api.github.com/repos/Michaelhoang8/circuit-loom/actions/artifacts/15345817805",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/circuit-loom/actions/artifacts/15345817805/zip",
+      "expired": false,
+      "created_at": "2026-11-30T03:58:57Z",
+      "expires_at": "2026-12-30T03:58:53Z",
+      "updated_at": "2026-11-30T03:58:57Z",
+      "digest": "sha256:6f25c516535cc10ab17a9e565cf55d09a0ebe6694a2bf280beebf846c8900f82",
+      "workflow_run": {
+        "id": 46349901642,
+        "repository_id": 1456161582,
+        "head_repository_id": 1456161582,
+        "head_branch": "main",
+        "head_sha": "7cd2eb9be51499d9c761d0fdfd074cf6ca8c68fb"
+      }
+    }
+  ]
+}

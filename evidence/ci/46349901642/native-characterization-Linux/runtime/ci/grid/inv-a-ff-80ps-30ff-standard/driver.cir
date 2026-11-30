@@ -1,0 +1,14 @@
+* Native batch driver; no user-provided SPICE commands.
+.control
+set ngbehavior=hsa
+set num_threads=1
+set noaskquit
+set filetype=ascii
+set numdgt=15
+set measdgt=15
+source simulation.cir
+run
+write waveform.raw v(a) v(y) i(vdd)
+quit
+.endc
+.end

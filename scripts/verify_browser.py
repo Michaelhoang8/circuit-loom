@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import subprocess
 import sys
 import time
@@ -21,7 +22,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
     process = None
-    checks, errors, bad_responses = [], [], []
+    checks, errors, bad_responses, console_errors = [], [], [], []
     base = "http://127.0.0.1:8923"
     with (output / "server.log").open("wb") as log:
         try:
@@ -58,17 +59,25 @@ def main():
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on(
                     "console",
-                    lambda message: errors.append(message.text)
+                    lambda message: console_errors.append(
+                        {"text": message.text, "location": message.location}
+                    )
                     if message.type == "error"
                     else None,
                 )
+
+                def observe_response(response):
+                    if response.status < 400:
+                        return
+                    row = {"url": response.url, "status": response.status}
+                    if response.status == 409 and response.url.endswith("/cancel"):
+                        row["body"] = response.json()
+                        row["request"] = response.request.post_data_json
+                    bad_responses.append(row)
+
                 page.on(
                     "response",
-                    lambda response: bad_responses.append(
-                        {"url": response.url, "status": response.status}
-                    )
-                    if response.status >= 400
-                    else None,
+                    observe_response,
                 )
                 page.goto(base)
                 expect(page.locator("#gate")).to_have_text("Accepted", timeout=15000)
@@ -159,13 +168,35 @@ def main():
                 page.screenshot(path=str(output / "actual-native-run.png"))
                 page.locator("#configure-open").click()
                 page.locator("#scope").select_option("grid")
-                page.locator("#submit").click()
+                with page.expect_response(
+                    lambda response: response.url == base + "/api/runs"
+                    and response.request.method == "POST"
+                ) as admission:
+                    page.locator("#submit").click()
+                cancellation_id = admission.value.json()["id"]
                 page.locator("#configure-open").click()
                 expect(page.locator("#cancel")).to_be_enabled(timeout=10000)
                 page.locator("#cancel").click()
                 expect(page.locator("#job-feedback")).to_contain_text(
                     "cancelled", timeout=15000
                 )
+                # A handled CAS conflict is allowed only for this exact cancelled run,
+                # with one durable cancellation intent and no report publication.
+                connection = sqlite3.connect(
+                    (output / "workspace/ledger.sqlite").as_uri() + "?mode=ro", uri=True
+                )
+                try:
+                    terminal = connection.execute(
+                        "SELECT status,report_sha FROM jobs WHERE id=?",
+                        (cancellation_id,),
+                    ).fetchone()
+                    cancellation_events = connection.execute(
+                        "SELECT count(*) FROM events WHERE job_id=? AND type='cancel-requested'",
+                        (cancellation_id,),
+                    ).fetchone()[0]
+                    assert terminal == ("cancelled", None) and cancellation_events == 1
+                finally:
+                    connection.close()
                 page.locator("#configure-close").click()
                 expect(page.locator("#export-report")).to_have_attribute(
                     "aria-disabled", "true"
@@ -195,14 +226,52 @@ def main():
                     "() => getComputedStyle(document.body).fontFamily"
                 )
                 checks.append("preserved logic bench loads with bundled typography")
-                assert errors == [] and bad_responses == [], (errors, bad_responses)
+                cancel_url = base + f"/api/runs/{cancellation_id}/cancel"
+                handled_conflicts = [
+                    row
+                    for row in bad_responses
+                    if row["url"] == cancel_url
+                    and row["status"] == 409
+                    and row.get("body")
+                    == {"error": "Run changed or is no longer cancellable"}
+                    and isinstance(row.get("request"), dict)
+                    and set(row["request"]) == {"revision"}
+                ]
+                unexpected_http = [
+                    row for row in bad_responses if row not in handled_conflicts
+                ]
+                handled_console = [
+                    row
+                    for row in console_errors
+                    if handled_conflicts
+                    and row["location"].get("url") == cancel_url
+                    and row["text"]
+                    == "Failed to load resource: the server responded with a status of 409 (Conflict)"
+                ]
+                unexpected_console = [
+                    row for row in console_errors if row not in handled_console
+                ]
+                assert len(handled_conflicts) <= 2
+                assert len(handled_console) <= len(handled_conflicts)
+                assert (
+                    errors == [] and unexpected_http == [] and unexpected_console == []
+                ), (errors, unexpected_http, unexpected_console)
                 context.close()
                 browser.close()
                 result = {
                     "passed": True,
                     "checks": checks,
                     "errors": errors,
-                    "unexpected_http": bad_responses,
+                    "unexpected_http": unexpected_http,
+                    "unexpected_console": unexpected_console,
+                    "handled_cancellation_conflicts": handled_conflicts,
+                    "handled_conflict_console": handled_console,
+                    "cancelled_run": {
+                        "id": cancellation_id,
+                        "status": terminal[0],
+                        "report_sha256": terminal[1],
+                        "cancel_request_events": cancellation_events,
+                    },
                     "mobile": dimensions,
                     "browser_report_sha256": hashlib.sha256(
                         saved.read_bytes()

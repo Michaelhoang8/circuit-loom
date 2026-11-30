@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "execution": {
+    "calls": [
+      {
+        "path": "/api/runs/4af95743-6170-4906-af05-f3253c32ed78/state",
+        "status": 200,
+        "body": null
+      },
+      {
+        "path": "/api/runs/4af95743-6170-4906-af05-f3253c32ed78/cancel",
+        "status": 409,
+        "body": {
+          "revision": 1
+        }
+      },
+      {
+        "path": "/api/runs/4af95743-6170-4906-af05-f3253c32ed78/state",
+        "status": 200,
+        "body": null
+      },
+      {
+        "path": "/api/runs/4af95743-6170-4906-af05-f3253c32ed78/cancel",
+        "status": 200,
+        "body": {
+          "revision": 2
+        }
+      },
+      {
+        "path": "/api/runs/4af95743-6170-4906-af05-f3253c32ed78/state",
+        "status": 200,
+        "body": null
+      }
+    ],
+    "feedback": "cancelling",
+    "cancel_disabled": true,
+    "pending_target": null
+  },
+  "terminal_status": "cancelled",
+  "cancel_request_events": 1,
+  "report_sha256": null,
+  "scope": "Actual app API/cancellation JavaScript functions in Node VM, actual bounded HTTP server and transactional SQLite; controlled worker claim between current-state GET and first POST. No browser, native simulator or production job execution."
+}

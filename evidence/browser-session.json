@@ -160,5 +160,15 @@
     "These are model predictions, not measured silicon.",
     "Local recordings were not made; hosted real-browser recording is authored and pending publication.",
     "Screenshot source versions are explicit because narrow UI correctness fixes occurred during QA. The earlier captures are retained as actual workflow evidence, not relabelled as final-client captures."
+  ],
+  "post_capture_changes": [
+    {
+      "change": "Bounded cancellation re-observation after queued-to-claimed revision conflict",
+      "prior_client_snapshot": "evidence/ui-before-cancel-race/app.js",
+      "prior_app_sha256_lf": "2bf8c51660f756046e23281b284403acb291ce310b3db9be6b346fab8aa5d28d",
+      "corrected_app_sha256_lf": "2b5f8c824522b7d8f812e9450ff146470d8f54f4323424e83e00887052d11ed0",
+      "verification": "evidence/cancellation-race-verification.json",
+      "capture_scope": "All 14 local images predate this cancellation-only follow-up; their recorded source mappings remain unchanged. No new local screenshots or browser actions are claimed."
+    }
   ]
 }

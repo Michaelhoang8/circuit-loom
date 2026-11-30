@@ -1,0 +1,30 @@
+{
+  "source_archive": {
+    "file": "ngspice-47.tar.gz",
+    "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download",
+    "sha256": "894e649651f1838a14095e5a5439e7d3aa63e87ede14d283173fda4fcdef675f",
+    "bytes": 13105136
+  },
+  "commands": [
+    [
+      "/home/runner/work/circuit-loom/circuit-loom/.runtime/ngspice-build/ngspice-47/configure",
+      "--prefix=/home/runner/work/circuit-loom/circuit-loom/.runtime/ngspice",
+      "--with-x=no",
+      "--with-readline=no",
+      "--disable-osdi",
+      "--enable-xspice",
+      "CFLAGS=-O2"
+    ],
+    [
+      "make",
+      "-j2"
+    ],
+    [
+      "make",
+      "install"
+    ]
+  ],
+  "version_output": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html\n** Creation Date: Mon Nov 30 03:55:00 UTC 2026\n******\n",
+  "executable_sha256": "5494d5f31ff99bbd96c7f901aebc389024b47ac136ec42bb7008c301f93c3842",
+  "license": "See sources/ngspice/COPYING for the complete component notices"
+}

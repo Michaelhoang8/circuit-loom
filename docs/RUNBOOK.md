@@ -25,3 +25,5 @@ To reconcile the actual browser downloads without launching the simulator:
 ```
 
 This verifies the two terminal reports and immutable request/audit bindings, complete recovery raw/CSV samples, the downloaded SS Liberty and the independent legacy shift-register recurrence. It reads the saved SQLite snapshot; it does not alter the live workbench.
+
+A Cancel click remains bound to that run if selection changes. The client reads the current revision and re-observes only an HTTP 409 conflict, at most three attempts; a queued-to-running claim can legitimately change the revision. Terminal states are shown as observed, and network failures are not automatically retried. `scripts/verify_cancel_race.py --output runtime/cancel-race.json` exercises this boundary through actual HTTP and SQLite with a controlled claim interleaving, without a browser or native simulator.

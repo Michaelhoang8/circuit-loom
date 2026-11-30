@@ -171,3 +171,96 @@ test('voltage axis includes modeled undershoot, overshoot and rails with padding
   const empty = context.voltageRange([], 1.8);
   assert.ok(empty[0] < 0 && empty[1] > 1.8);
 });
+
+function cancellationSandbox(api) {
+  const nodes = new Map();
+  const node = (id) => {
+    if (!nodes.has(id)) nodes.set(id, {});
+    return nodes.get(id);
+  };
+  const context = {
+    state: {
+      activeJob: 'first',
+      cancellingTarget: null,
+      runs: [{ id: 'first', status: 'queued', revision: 1 }],
+    },
+    $: node,
+    api,
+    refreshes: 0,
+    async refresh() {
+      context.refreshes++;
+      context.state.runs = [{ id: 'first', status: 'cancelling', revision: 3 }];
+    },
+  };
+  vm.createContext(context);
+  vm.runInContext(
+    source.slice(source.indexOf('async function cancelActiveRun('), source.indexOf('function setView(')),
+    context,
+  );
+  return context;
+}
+
+test('actual cancellation re-observes the same run after queued-to-claimed revision conflict', async () => {
+  const calls = [];
+  let observations = 0;
+  const context = cancellationSandbox(async (path, value) => {
+    calls.push({ path, value });
+    if (value === undefined) {
+      observations++;
+      return { id: 'first', status: observations === 1 ? 'queued' : 'running', revision: observations };
+    }
+    if (value.revision === 1) throw Object.assign(new Error('Run changed'), { status: 409 });
+    assert.equal(value.revision, 2);
+    return { accepted: true };
+  });
+  await context.cancelActiveRun();
+  assert.deepEqual(calls.map((item) => item.path), [
+    '/api/runs/first/state', '/api/runs/first/cancel',
+    '/api/runs/first/state', '/api/runs/first/cancel',
+  ]);
+  assert.equal(context.refreshes, 1);
+  assert.equal(context.state.cancellingTarget, null);
+  assert.equal(context.$('cancel').disabled, true);
+});
+
+test('cancellation intent cannot jump to a newer run and duplicate clicks do not duplicate writes', async () => {
+  const observation = deferred();
+  const calls = [];
+  const context = cancellationSandbox(async (path, value) => {
+    calls.push(path);
+    return value === undefined ? observation.promise : { accepted: true };
+  });
+  const first = context.cancelActiveRun();
+  await context.cancelActiveRun();
+  context.state.activeJob = 'newer';
+  observation.resolve({ id: 'first', status: 'running', revision: 2 });
+  await first;
+  assert.deepEqual(calls, ['/api/runs/first/state', '/api/runs/first/cancel']);
+  assert.equal(context.state.activeJob, 'newer');
+});
+
+test('terminal cancellation observations need no mutation and non-conflict failures are not retried', async () => {
+  const terminal = cancellationSandbox(async (path, value) => {
+    assert.equal(value, undefined);
+    return { id: 'first', status: 'completed', revision: 3 };
+  });
+  await terminal.cancelActiveRun();
+  assert.equal(terminal.refreshes, 1);
+  let calls = 0;
+  const failed = cancellationSandbox(async () => {
+    calls++;
+    throw Object.assign(new Error('Service unavailable'), { status: 500 });
+  });
+  await failed.cancelActiveRun();
+  assert.equal(calls, 1);
+  assert.equal(failed.$('job-feedback').textContent, 'Service unavailable');
+});
+
+test('API errors retain the actual HTTP status used by bounded conflict recovery', async () => {
+  const context = { fetch: async () => ({ ok: false, status: 409,
+    json: async () => ({ error: 'Run changed' }) }) };
+  vm.createContext(context);
+  vm.runInContext(source.slice(source.indexOf('async function api('), source.indexOf('function message(')), context);
+  await assert.rejects(context.api('/api/runs/first/cancel', { revision: 1 }),
+    (error) => error.status === 409 && error.message === 'Run changed');
+});
