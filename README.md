@@ -1,80 +1,136 @@
 # Circuit Loom
 
-An interactive digital-logic bench with editable netlists, live signal values, simultaneous register sampling, undoable clock edges, truth tables, and waveform/CSV traces.
+A local standard-cell characterization workbench using **ngspice 47** and pinned **SKY130** transistor models. Inspect actual voltage/current samples, compare delay over slew and load, run a bounded experiment, and export raw waveforms or limited Liberty tables.
 
-![Selected full-adder connections](docs/workbench.png)
+The original digital logic simulator remains at `/legacy`; its Boolean and simultaneous-register semantics are preserved.
+
+## What runs
+
+- Two publisher cell netlists: `sky130_fd_sc_hd__inv_1` and `sky130_fd_sc_hd__nand2_1`. The NAND has separate A-to-Y and B-to-Y arcs with the other input high.
+- **81 native points:** three arcs × three authored process/voltage/temperature combinations × three 10–90% input slews × three lumped loads.
+- Four edge measurements per point, independently reconstructed from native samples and checked against ngspice `.measure`. Duration, maximum timestep, input slew and settled rails are publication gates.
+- Nine prescribed half-timestep comparisons; a deliberately short recording rejected despite native exit 0; a successful recovery.
+- Actual native timeout, cancellation, parent-pipe loss and hard worker-loss drills. A guardian owns and reaps ngspice. Cancelled/interrupted work cannot export a verified report.
+- Three Liberty timing libraries parsed with an external grammar parser; all **324** values are reconciled with the native reports.
+
+These are **modeled predictions**, not measured silicon. The PVT combinations change process, voltage and temperature together; they do not isolate one physical cause. No extracted interconnect, layout verification, input-pin capacitance characterization, Monte Carlo, complete library or signoff claim is made.
+
+## Retained local results
+
+All 81 grid points passed, covering **226,285 raw native samples**. The independent processing path differed by at most **9.1e-13 ps** for threshold metrics and **2.9e-14 fJ** for integrated energy. The largest prescribed half-step edge change was **0.270 ps**, below its **0.646 ps** bound. All **19** corrupted-artifact/Liberty cases were rejected. Five real native lifecycle drills verified stop/reap behavior.
+
+These are measurements of this bounded model experiment and its verification, not accuracy estimates against silicon. [Full measured results](evidence/measured-results.json) retain ranges and limits.
 
 ## Run
 
-Python 3.10+; no dependencies or build step:
+Python 3.13 serves the committed studies without extra packages:
 
-```sh
-python run.py
+```powershell
+python run.py --port 8923
 ```
 
-Open http://127.0.0.1:8000. Computation stays in the browser. The server exposes only the four static app assets on loopback, checks Host headers, and applies a restrictive content policy.
+Open `http://127.0.0.1:8923`. Choose an arc/corner/slew/load, inspect edge waveforms or the timing surface, and export the selected evidence. The surface maps delay linearly within the selected arc/corner, displays its range and retains numerical labels. The cursor reads a displayed native sample; metrics use the full waveform.
 
-## Workspace
+To launch new native runs:
 
-The Circuit view places live input switches and output bits above the dependency graph, with clock controls in the toolbar and the waveform below. Green wires carry a high signal; selecting a node highlights it and shows its connections. Truth table and Netlist have separate views. Input switches retain keyboard focus when toggled.
-
-Selecting a node emphasizes its direct incoming and outgoing wires. Click the graph background or press Escape from a node to clear the emphasis. Nodes whose evaluated bit changed flash briefly after an input or clock update; this marks the completed state change rather than modeling propagation delay, and respects reduced-motion preferences.
-
-## Try the bench
-
-- **Full adder:** toggle `a`, `b`, and `cin`; compare sum/carry with the complete eight-row truth table.
-- **Shift register:** set `data=1`, step once, set it back to zero, and watch the bit move one register per edge. It never ripples through all registers on a single clock.
-- **Enabled counter:** set `enable=1`, step eight times to wrap, then disable it to hold the state.
-- Select a graph node to inspect its current value, drivers, consumers, and next sampled D value. Wires are a logical dependency diagram, not a physical gate schematic.
-- Step one or eight edges; undo restores the previous register state and the inputs sampled at that edge. Reset restores declared register initial values and zeroes inputs.
-- The waveform shows outputs after the last 32 edges. CSV exports all sampled edges, up to 256, including input values, before/after register states, and outputs. At the cap, export, undo, or reset before continuing.
-- Truth tables enumerate all inputs while holding the **current** register state fixed. Separate `next:` columns show what one edge would sample; generating a table does not advance time.
-- Edit or import JSON netlists, then validate/apply. Invalid edits leave the active circuit intact. Saving a netlist exports the active validated circuit, not unapplied editor text.
-
-## Netlist format
-
-```json
-{
-  "name": "Toggle flip-flop",
-  "nodes": [
-    {"id": "q", "type": "dff", "inputs": ["inverse"], "initial": 0},
-    {"id": "inverse", "type": "not", "inputs": ["q"]}
-  ],
-  "outputs": ["q"]
-}
+```powershell
+python scripts/bootstrap.py
+python run.py --port 8923
 ```
 
-Supported node types:
+Windows needs 7-Zip on PATH or in its standard folder. Linux needs a C toolchain, make, bison and flex. Bootstrap verifies the official archive and installs locally under `.runtime/ngspice`, using two build jobs. No global simulator installation or arbitrary user SPICE commands are used.
 
-| Type | Fields beyond `id` and `type` | Meaning |
-| --- | --- | --- |
-| `input` | none | Externally toggled bit |
-| `const` | `value`: 0 or 1 | Constant signal |
-| `not` | `inputs`: one ID | Boolean inversion |
-| `and`, `or`, `xor` | `inputs`: two IDs | Binary Boolean gate |
-| `mux` | `inputs`: [select, when0, when1] | One-bit multiplexer |
-| `dff` | `inputs`: one ID; `initial`: 0 or 1 | Clocked state |
+## Verify or reproduce
 
-Limits: 64 nodes, eight external inputs, sixteen registers, eight outputs, 30 KB imported files, and 256 sampled edges. IDs start with an ASCII letter and contain letters, digits, or underscores, up to 24 characters. Unused nodes are still validated. Declaration order is immaterial.
-
-## Evaluation semantics
-
-The compiler validates fields, fan-in arity, references, limits, and unique IDs. A depth-first topological traversal treats register outputs as roots, breaking sequential feedback while rejecting combinational cycles with a concrete cycle path.
-
-Evaluation propagates numeric 0/1 values in topological order. A clock operation first evaluates the entire old-state circuit, snapshots every D input, replaces all registers together, and then reevaluates combinational outputs. Register sampling follows the [rising-edge D-register model](https://cburch.com/logisim/docs/2.3.0/libs/mem/register.html); there is one abstract shared clock, advanced explicitly by the UI.
-
-This is a zero-delay two-state logic model. It does not simulate analog voltages, propagation hazards, setup/hold times, metastability, tri-state buses, X/Z states, asynchronous reset, gated clocks, multiple clock domains, or HDL synthesis. Netlists and traces are portable JSON/CSV for this tool, not Verilog or VHDL.
-
-## Verification
-
-Node.js 22+ is required only for development checks:
-
-```sh
-npm test
-npm run check
-python -m unittest discover -s tests -p "test_*.py"
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt
+.venv/Scripts/python -m unittest discover -s tests -v
+node --test
+.venv/Scripts/python scripts/verify_reference.py --run studies/grid --output runtime/recheck.json
+.venv/Scripts/python scripts/verify_liberty.py --run studies/grid --output runtime/liberty.json
+.venv/Scripts/python scripts/verify_mutations.py --run studies/grid --output runtime/mutations.json
 ```
 
-11 JavaScript tests cover exhaustive full-adder arithmetic, simultaneous shifting, 64 enabled counter transitions and holds, register initialization, cycle witnesses, every gate and mux input order, declaration-order independence, state-conditioned truth tables, malformed netlists/vectors, 120 generated circuits against an independent recursive Boolean evaluator, immutability, and trace serialization. One Python server test checks route boundaries, HEAD, Host validation, and content policy. CI runs Linux and Windows checks.
+On Linux use `.venv/bin/python`. Fresh native qualification requires a new output directory:
 
-Browser validation exercises adder toggles, one-stage shifting, undo, counter wraparound, node inspection, and rejected cyclic edits. All nine downloaded CSV counter transitions were independently checked against modulo-eight arithmetic, including both before and after register states.
+```powershell
+python scripts/qualify.py --output runtime/new-grid
+python scripts/qualify_extended.py --grid runtime/new-grid --output runtime/new-extended
+python scripts/verify_reference.py --run runtime/new-grid --output runtime/new-grid-oracle.json
+python scripts/verify_lifecycle.py --output runtime/new-lifecycle
+```
+
+The NumPy oracle imports no application helpers. It parses the saved ASCII vectors, verifies publisher/admission/artifact bindings, reconstructs crossings, integrates signed supply energy and checks displayed samples. Both processing paths use the same SPICE solution; this is not a second transistor simulator.
+
+## Inspect the evidence
+
+- [Native grid and waveforms](studies/grid/) and [refinement/failure cases](studies/qualification/).
+- [Independent reconciliation](evidence/grid-oracle.json), [Liberty checks](evidence/liberty-verification.json), [corruption checks](evidence/mutation-verification.json), [actual lifecycle drills](evidence/lifecycle/qualification.json).
+- [Architecture and measurement contract](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [provenance](docs/PROVENANCE.md), [interview notes](docs/INTERVIEW.md), [original logic bench](docs/LEGACY.md), [hosted workflow scope](docs/CI.md).
+
+## Actual running app
+
+Fourteen captures come from the running local workbench. The [browser session](evidence/browser-session.json) records each UI version, actual submissions and narrow-layout checks. Earlier captures are retained with their original source versions; later ones show the shared-edge, cursor-label and voltage-axis corrections. [Downloaded artifacts](evidence/browser/) are reconciled against native files and the saved SQLite audit in the [independent browser-export report](evidence/browser-export-verification.json).
+
+![Native voltage/current waveform and cell schematic.](docs/screenshots/overview.jpg)
+
+Native voltage/current waveform and cell schematic.
+
+![Rising output edge from the retained inverter study.](docs/screenshots/rising-edge.jpg)
+
+Rising output edge from the retained inverter study.
+
+![Threshold measurements and native sample cursor.](docs/screenshots/waveform-metrics.jpg)
+
+Threshold measurements and native sample cursor.
+
+![Rising delay surface; selected 103.86 ps agrees with the shared rising readout.](docs/screenshots/timing-surface.jpg)
+
+Rising delay surface; selected 103.86 ps agrees with the shared rising readout.
+
+![Pinned model, implementation and native provider identities.](docs/screenshots/source.jpg)
+
+Pinned model, implementation and native provider identities.
+
+![Bounded arc, corner, load, slew and profile configuration.](docs/screenshots/configure.jpg)
+
+Bounded arc, corner, load, slew and profile configuration.
+
+![Actual UI-created NAND-B / SS / 200 ps / 30 fF short recording: 221 samples, 1.05 ns, inference withheld and Liberty unavailable.](docs/screenshots/short-window.jpg)
+
+Actual UI-created NAND-B / SS / 200 ps / 30 fF short recording: 221 samples, 1.05 ns, inference withheld and Liberty unavailable.
+
+![Actual UI-created recovery at the same conditions: 1,620 samples, 391.07 ps falling delay, 604.82 ps transition and 82.55 fJ signed full-window energy.](docs/screenshots/browser-run.jpg)
+
+Actual UI-created recovery at the same conditions: 1,620 samples, 391.07 ps falling delay, 604.82 ps transition and 82.55 fJ signed full-window energy.
+
+![Actual UI grid cancelled after 33 of 81 reconciled points; no report export links.](docs/screenshots/cancellation.jpg)
+
+Actual UI grid cancelled after 33 of 81 reconciled points; no report export links.
+
+![Retained NAND-A / SS / 20 ps / 3 fF full 8 ns waveform with modeled undershoot and overshoot visible.](docs/screenshots/voltage-excursions.jpg)
+
+Retained NAND-A / SS / 20 ps / 3 fF full 8 ns waveform with modeled undershoot and overshoot visible.
+
+![390 px viewport: NAND-A / TT / 80 ps / 10 fF controls and legible stacked schematic.](docs/screenshots/mobile.jpg)
+
+390 px viewport: NAND-A / TT / 80 ps / 10 fF controls and legible stacked schematic.
+
+![Same narrow workflow with voltage and supply-current waveforms.](docs/screenshots/mobile-waveform.jpg)
+
+Same narrow workflow with voltage and supply-current waveforms.
+
+![Preserved digital logic workbench in its dark theme.](docs/screenshots/legacy.jpg)
+
+Preserved digital logic workbench in its dark theme.
+
+![Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.](docs/screenshots/legacy-trace.jpg)
+
+Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.
+
+## Job reference
+
+Selected simulation, timing-data and scripting duties come from Ciena's employer-attributed **Mixed-Signal IP Integration Engineer – New Grad** reference in Ottawa. That LinkedIn posting is historical; a different official **Hardware Engineer – New Grad** posting corroborates related validation duties, not the identity of the mixed-signal vacancy. The [job-source record](docs/job-source.json) preserves this distinction and access limits. No employment, Cadence experience, board validation or eligibility is implied.
+
+Original code is MIT. SKY130 is Apache-2.0; fonts are SIL OFL; ngspice has the component licences in its original COPYING. Optional test-only `liberty-parser` is GPL-3.0-or-later. See [provenance](docs/PROVENANCE.md).

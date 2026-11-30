@@ -1,0 +1,20 @@
+* text=auto eol=lf
+sources/sky130/** -text -whitespace
+sources/ngspice/COPYING -text -whitespace
+web/fonts/** -text -whitespace
+studies/** -text -whitespace
+evidence/lifecycle/** -text -whitespace
+evidence/ci/** -text -whitespace
+*.gz -text
+*.sqlite -text
+*.png -text
+*.jpg -text
+*.mp4 -text
+*.webm -text
+
+evidence/browser-* -text -whitespace
+evidence/ui-before-edge-sync/** -text -whitespace
+evidence/browser-native/** -text -whitespace
+evidence/ui-before-pin-label/** -text -whitespace
+evidence/browser/** -text -whitespace
+evidence/ui-before-voltage-axis/** -text -whitespace

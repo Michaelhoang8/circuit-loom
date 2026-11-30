@@ -1,0 +1,9 @@
+{
+  "prior_app_sha256": "9bb650984e2802e05679059a2f41d9606702e3086fd8f2fb1427ac9d8f9ca915",
+  "reason": "Visible input/output extrema plus 5% VDD padding preserve modeled undershoot/overshoot beyond the former fixed rail range. No source waveform or native metric changes.",
+  "prior_captures": [
+    "short-window.jpg",
+    "browser-run.jpg",
+    "cancellation.jpg"
+  ]
+}

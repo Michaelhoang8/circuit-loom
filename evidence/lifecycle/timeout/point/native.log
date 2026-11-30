@@ -1,0 +1,29 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * native batch driver; no user-provided spice commands.
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: circuit loom bounded sky130 characterization
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 25.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a                                            0
+y                                          1.8
+vin#branch                                   0
+vdd#branch                        -1.91001e-12
+
+ Reference value :  1.38928e-10

@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest]
+        os: [ubuntu-24.04]
         node: ['22', '24']
         include:
           - os: windows-latest
@@ -24,6 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check loom scripts tests/test_analysis.py tests/test_workbench.py
+      - run: node --check web/app.js
       - run: node --test
       - run: npm run check
       - run: python -m unittest discover -s tests -v

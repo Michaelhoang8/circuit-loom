@@ -1,0 +1,164 @@
+{
+  "recorded_utc": "2026-11-30T03:39:37.845930+00:00",
+  "kind": "Actual local app/browser QA, operated by parent agent through CUA; not mockups or local Playwright execution",
+  "capture_clock": "Capture ordering and actions were reported by the parent. No exact per-image capture timestamps are inferred from file modification times.",
+  "url": "http://127.0.0.1:8923",
+  "method_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+  "ui_versions": {
+    "pre_edge": {
+      "app_js_sha256_lf": "d40229a38517bf64373983b9247e16caac6390bc27215716dd229897abbc4e24",
+      "index_html_sha256_lf": "10358c4d629f9fd0d465e88c4b26ae237355809be9f642d33a066b891d499059",
+      "snapshot": "evidence/ui-before-edge-sync",
+      "note": "Before shared output-edge and dynamic full-window label correction. Individual waveform views shown were actual data; no cross-view synchronization claim for these captures."
+    },
+    "shared_edge": {
+      "app_js_sha256_lf": "523acd9d3947500887ca11efa6195a9da4a1ccc3276f9faf5730b42f18066200",
+      "index_html_sha256_lf": "95da42715428aef13ca8e25876f920eb113b9265fdb3497ac68516ab26271449",
+      "snapshot": "evidence/ui-before-pin-label",
+      "note": "Shared rising/falling selection and native stop-time label corrected; before generic Input cursor label."
+    },
+    "input_label": {
+      "app_js_sha256_lf": "9bb650984e2802e05679059a2f41d9606702e3086fd8f2fb1427ac9d8f9ca915",
+      "index_html_sha256_lf": "95da42715428aef13ca8e25876f920eb113b9265fdb3497ac68516ab26271449",
+      "snapshot": "evidence/ui-before-voltage-axis",
+      "note": "Cursor uses Input because the native stimulus can drive logical A or B. Before extrema-aware voltage-axis correction."
+    },
+    "final": {
+      "app_js_sha256_lf": "2bf8c51660f756046e23281b284403acb291ce310b3db9be6b346fab8aa5d28d",
+      "index_html_sha256_lf": "95da42715428aef13ca8e25876f920eb113b9265fdb3497ac68516ab26271449",
+      "style_css_sha256_lf": "785c2437abc3f1c16c6e441edb84d70a1a53be93907f6f4c9be5dc9643fd4253",
+      "note": "Extrema-aware voltage axis includes displayed native undershoot/overshoot and rails with padding. No native method or waveform bytes changed."
+    },
+    "legacy": {
+      "source_sha256_lf": {
+        "app.js": "d4439e4733be9d576e4e2ba6c0a2e632924422c310ac2f00d8b6fcc26e338cdf",
+        "core.js": "89e3e51f7a91c7343787a87b4163d48e2f043d34143210cd2d598363e0069de3",
+        "index.html": "f108b8447ae9d22922a822b0a21d5562594ea62dd956fa699aba76be772b5661",
+        "style.css": "1e80018164cc041523c2ebe44d22626d4aae299f4dcb8fdc3cbaafff150d7e4e"
+      },
+      "note": "Preserved original digital engine, dark Saira/Fira Mono presentation. Separate route and engine from native characterization."
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/screenshots/overview.jpg",
+      "ui_version": "pre_edge",
+      "description": "Native voltage/current waveform and cell schematic."
+    },
+    {
+      "file": "docs/screenshots/rising-edge.jpg",
+      "ui_version": "pre_edge",
+      "description": "Rising output edge from the retained inverter study."
+    },
+    {
+      "file": "docs/screenshots/waveform-metrics.jpg",
+      "ui_version": "pre_edge",
+      "description": "Threshold measurements and native sample cursor."
+    },
+    {
+      "file": "docs/screenshots/timing-surface.jpg",
+      "ui_version": "shared_edge",
+      "description": "Rising delay surface; selected 103.86 ps agrees with the shared rising readout."
+    },
+    {
+      "file": "docs/screenshots/source.jpg",
+      "ui_version": "shared_edge",
+      "description": "Pinned model, implementation and native provider identities."
+    },
+    {
+      "file": "docs/screenshots/configure.jpg",
+      "ui_version": "shared_edge",
+      "description": "Bounded arc, corner, load, slew and profile configuration."
+    },
+    {
+      "file": "docs/screenshots/short-window.jpg",
+      "ui_version": "input_label",
+      "description": "Actual UI-created NAND-B / SS / 200 ps / 30 fF short recording: 221 samples, 1.05 ns, inference withheld and Liberty unavailable."
+    },
+    {
+      "file": "docs/screenshots/browser-run.jpg",
+      "ui_version": "input_label",
+      "description": "Actual UI-created recovery at the same conditions: 1,620 samples, 391.07 ps falling delay, 604.82 ps transition and 82.55 fJ signed full-window energy."
+    },
+    {
+      "file": "docs/screenshots/cancellation.jpg",
+      "ui_version": "input_label",
+      "description": "Actual UI grid cancelled after 33 of 81 reconciled points; no report export links."
+    },
+    {
+      "file": "docs/screenshots/voltage-excursions.jpg",
+      "ui_version": "final",
+      "description": "Retained NAND-A / SS / 20 ps / 3 fF full 8 ns waveform with modeled undershoot and overshoot visible."
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "ui_version": "final",
+      "description": "390 px viewport: NAND-A / TT / 80 ps / 10 fF controls and legible stacked schematic."
+    },
+    {
+      "file": "docs/screenshots/mobile-waveform.jpg",
+      "ui_version": "final",
+      "description": "Same narrow workflow with voltage and supply-current waveforms."
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "ui_version": "legacy",
+      "description": "Preserved digital logic workbench in its dark theme."
+    },
+    {
+      "file": "docs/screenshots/legacy-trace.jpg",
+      "ui_version": "legacy",
+      "description": "Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1."
+    }
+  ],
+  "actions": [
+    "Selected Output rise, then Timing surface: Rising remained selected; selected 103.86 ps and readout 103.86 ps agreed, with a 36.2–279.3 ps surface range.",
+    "Submitted short NAND-B/SS/200 ps/30 fF from the UI; terminal review status correctly withheld metrics/Liberty despite native exit 0.",
+    "Submitted standard recovery at the same settings, then downloaded report JSON, complete raw waveform and complete CSV.",
+    "Submitted and cancelled an actual grid; terminal state retained 33 reconciled points, and no publication export was available.",
+    "Inspected the extrema-aware axis for NAND-A/SS/20 ps/3 fF without recomputing or changing native records.",
+    "Downloaded the retained SS Liberty table through the UI.",
+    "Pulsed the preserved digital shift register with data 1, 0, 0 and downloaded its three-edge trace."
+  ],
+  "native_run_ids": {
+    "short": "e3df5562-7b19-4891-b1f4-694200b330ed",
+    "recovery": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+    "cancelled": "910b8af8-737f-407e-9e81-b615afc1bd5c"
+  },
+  "narrow_layout": {
+    "requested_width": 390,
+    "height": 844,
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "schematic_css_px": [
+      317,
+      126
+    ],
+    "voltage_canvas_css_px": [
+      335,
+      300
+    ],
+    "current_canvas_css_px": [
+      335,
+      110
+    ],
+    "result": "No page horizontal overflow; schematic and waveform labels remain legible."
+  },
+  "console": {
+    "fresh_desktop_warning_error": [],
+    "fresh_mobile_warning_error": [],
+    "fresh_legacy_warning_error": [],
+    "excluded_scope": "Old unclaimable tab 117 reported an expected transient fetch error during a planned server restart. It is excluded from the fresh-session clean-console result."
+  },
+  "downloads": {
+    "directory": "evidence/browser",
+    "independent_reconciliation": "evidence/browser-export-verification.json",
+    "immutable_native_snapshots": "evidence/browser-native",
+    "process_absence_check": "evidence/browser-process-cleanup.json"
+  },
+  "limits": [
+    "These are model predictions, not measured silicon.",
+    "Local recordings were not made; hosted real-browser recording is authored and pending publication.",
+    "Screenshot source versions are explicit because narrow UI correctness fixes occurred during QA. The earlier captures are retained as actual workflow evidence, not relabelled as final-client captures."
+  ]
+}

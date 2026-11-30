@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-30T03:26:11.036712+00:00",
+  "kind": "UI-only shared-edge correction; native method unchanged",
+  "current_sha256_lf": {
+    "web/app.js": "523acd9d3947500887ca11efa6195a9da4a1ccc3276f9faf5730b42f18066200",
+    "web/index.html": "95da42715428aef13ca8e25876f920eb113b9265fdb3497ac68516ab26271449",
+    "web/style.css": "785c2437abc3f1c16c6e441edb84d70a1a53be93907f6f4c9be5dc9643fd4253",
+    "loom/http.py": "f95d004a4570140ad7ea74051178c47f8897df5fd80947bf81b65d4f5daad1ef",
+    "scripts/verify_browser.py": "082d22f34a7d190c15283002df1508b30e0fc8a59cc3612e0a7ea827f197d979",
+    "tests/workbench.test.js": "87f5253bceb8734810b61cbc3506b436a9497a526c0f30a3059732f971434cab"
+  },
+  "prior_ui": {
+    "app.js": "d40229a38517bf64373983b9247e16caac6390bc27215716dd229897abbc4e24",
+    "index.html": "10358c4d629f9fd0d465e88c4b26ae237355809be9f642d33a066b891d499059",
+    "README.txt": "5867e4fabc95283bb31be6b50b21d8b20d5cadb0637551101979da497b8d0957"
+  },
+  "checks": [
+    "Actual selectEdge function executed under Node VM: rise/fall updates edge view, full-cycle zoom retains shared edge",
+    "Three host-controlled asynchronous/shared-edge regressions passed; no local browser execution",
+    "Hosted browser workflow now asserts selected surface delay equals readout after both rise and fall selection",
+    "Fourth actual-render-function test verifies 1.05 ns versus 8 ns labels, shared edge dropdown and 103.86 ps rising readout under host DOM doubles; not a browser claim"
+  ],
+  "root_before_fix_captures": [
+    "overview.jpg",
+    "rising-edge.jpg",
+    "waveform-metrics.jpg"
+  ],
+  "additional_ui_correction": "Full-window zoom label reflects the selected native stop time: 8 ns cycle or 1.05 ns window; no data is relabelled."
+}

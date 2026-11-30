@@ -1,0 +1,1 @@
+Exact UI assets before the shared-edge follow-up. Parent captured overview, rising-edge and waveform-metrics before this change. The final screenshot manifest records which captures were retained or replaced. No native method changed.

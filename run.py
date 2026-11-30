@@ -45,7 +45,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    from loom.http import main as workbench_main
+    workbench_main()
 
 
 

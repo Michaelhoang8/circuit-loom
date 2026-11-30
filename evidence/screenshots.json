@@ -1,0 +1,103 @@
+{
+  "kind": "Actual running app captures; workflow descriptions and source chronology are in browser-session.json",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/browser-run.jpg",
+      "bytes": 65318,
+      "sha256": "51c70c56fb8e99c71a95ab2a72ac12825642233510b17b2fc928b1406197876f",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/cancellation.jpg",
+      "bytes": 39410,
+      "sha256": "6778ceba6a094c5faa1a65b5337e94798d3ad0eb9ceab6a425c70e98fddfa5e1",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "docs/screenshots/configure.jpg",
+      "bytes": 37656,
+      "sha256": "43ebbeac1ba65da9538506691b7b0d4067b67bb8f7681fbb95a818a48f1f59bf",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "docs/screenshots/legacy-trace.jpg",
+      "bytes": 35153,
+      "sha256": "0bb9e0ec4797df768b298c42a123b21ce46c949ef00d2359bb2ce8b0e110cd4e",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "bytes": 36697,
+      "sha256": "b01f281e2abae9fcccde7ea5829a9444a3c4433abde7da4315d34d8a901d5c6c",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/mobile-waveform.jpg",
+      "bytes": 34633,
+      "sha256": "a40e062117a721547361fa52db9ac6bf91e8cfd243aa693b58dd05f2e2d1f32d",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "bytes": 31753,
+      "sha256": "bdfbb88308ca37664c205263e334ec39c1da34467743bc9ab8844192d3ce6c36",
+      "width": 375,
+      "height": 812
+    },
+    {
+      "file": "docs/screenshots/overview.jpg",
+      "bytes": 64459,
+      "sha256": "8d4e6960dd88734e10c64e9ab724de4a456d28a43bea91f828414cea75f931ac",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/rising-edge.jpg",
+      "bytes": 62588,
+      "sha256": "54734c2865e851ea21deaa6f5b255900f1f2d7aab8fd491826df239d7adeb06b",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/short-window.jpg",
+      "bytes": 59482,
+      "sha256": "7c3db1cfed5232d882288db476976601f9b28d715c0a88ce729676c787930fc1",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/source.jpg",
+      "bytes": 61749,
+      "sha256": "3f0c0437df24cbe115df4e3f1ac7c92afad9896967824b4ada3211b40c0aae77",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "docs/screenshots/timing-surface.jpg",
+      "bytes": 62436,
+      "sha256": "8962515b4c48fecdd6549aba649d2121bea40a15aa5f5ecf40d56c907aa2adee",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/voltage-excursions.jpg",
+      "bytes": 63029,
+      "sha256": "17c7552aff045c00e80d76a5b79ac2f53774dd9ebdea1510b011e5a266b4eae0",
+      "width": 1265,
+      "height": 712
+    },
+    {
+      "file": "docs/screenshots/waveform-metrics.jpg",
+      "bytes": 62961,
+      "sha256": "4172f25e2541d7dc6a957a6063aca7491e806a5d1f27a16154c4250b2974a512",
+      "width": 1265,
+      "height": 712
+    }
+  ]
+}

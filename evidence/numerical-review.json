@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-11-30T03:17:50.081238+00:00",
+  "reviewer": "analytics_engineering peer agent",
+  "scope": "Bounded source/formula review plus actual execution of the separately implemented NumPy raw-artifact verifier. No native ngspice simulation, live service, browser, SQLite mutation or new training by this reviewer.",
+  "source_sha256_lf": {
+    "loom/analysis.py": "bf3a78b3c380329a3b581e04ca9871cab6300771d255b38e3f7c28372a3ba0a6",
+    "loom/pipeline.py": "d42c2e74cf62d50472f532903f6cf380cad436e5f65c1f9d0a2e2e33a87bfa8f",
+    "loom/export.py": "c67d8a9bf2431c50c5146cea748548f32d2aa76becbc48498385f955266a46a0",
+    "scripts/verify_reference.py": "a99b8999ddbd89db6320d44cb8aedaf277fc365cecbdce14169f539b478adab4",
+    "scripts/verify_liberty.py": "777fe950d687b50a3e6a47a537cfa7d18759ef829a5e45100c426a4323f0a5fb"
+  },
+  "source_review": [
+    "Direction-aware unique threshold crossings and interpolated 50-percent delay, 10-to-90-percent output slew and requested input slew are coherent.",
+    "Signed delivered energy uses -Vdd times source-current trapezoid integral over the full requested interval, in femtojoules. It includes leakage; it is not isolated switching energy.",
+    "NAND non-transitioning input is held high; conditional negative-unate Liberty arcs and ps-to-ns/fF-to-pF axes match the declared grid.",
+    "Retained independent oracle binds exact source/model files, admitted experiment, deck conditions, raw waveform bytes, native exit records and displayed decimation; it is not a second transistor simulator."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Publication gates did not enforce full requested duration or observed maximum timestep, although the independent oracle did. A shortened but otherwise settled waveform could be published with reduced full-window energy.",
+      "resolution": "qualify now receives declared stop and maximum step and rejects duration or interval violations before acceptance. Source and regression assertions re-read; this reviewer did not execute the new unit tests."
+    },
+    {
+      "finding": "Liberty grammar oracle lacked exact unique cell/arc inventories and threshold declaration checks.",
+      "resolution": "Source now requires exact cell and related-pin sets, pin counts/sets and all eight threshold percentages. Owner reports exported-file mutation tests; reviewer only read the updated verifier."
+    }
+  ],
+  "executed_command": ".venv/Scripts/python.exe scripts/verify_reference.py --run studies/grid --output .runtime/peer-reference.json",
+  "executed_result": {
+    "passed": true,
+    "report_sha256": "e613bd2af378ac9d804e785365108da53929d1b5fa2b44086296c5cea07bd66d",
+    "implementation_sha256": "d7acc61a62593665432de72b18aec33c0cdfb5a167d202dc976604b7c2a78a77",
+    "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+    "cases": 81,
+    "raw_samples": 226285,
+    "accepted_cases": 81,
+    "max_threshold_metric_difference_ps": 9.094947017729282e-13,
+    "max_energy_difference_fj": 2.842170943040401e-14,
+    "scope": "Independent source/admission/raw-byte/display binding, NumPy threshold interpolation and trapezoid integration, native .measure, settling and timestep reconciliation. No application imports; not independent transistor physics or silicon validation.",
+    "verifier_sha256_lf": "a99b8999ddbd89db6320d44cb8aedaf277fc365cecbdce14169f539b478adab4"
+  },
+  "executed_report_sha256": "d2ffac14b220a56ad5874e2c7a3bb58b69a1aecd0e3e1ce3289a0fb6964197f2",
+  "limits": [
+    "No independently executed Liberty parser or mutation suite in this peer pass.",
+    "No independent circuit physics, fabricated silicon measurements, full-library coverage or signoff certification claim.",
+    "Owner-reported refinement studies are outside this peer execution; the executed 81-point grid contains 226285 samples."
+  ],
+  "remaining_material_findings": [],
+  "final_status_binding_followup": {
+    "executed_at_utc": "2026-11-30T03:21:21.351443+00:00",
+    "scope": "Fresh independent raw-artifact verifier execution after owner regenerated studies for a service-only retained completed/review status correction. Numerical totals and discrepancies equal the earlier retained execution; no native simulation by this reviewer.",
+    "command": ".venv/Scripts/python.exe scripts/verify_reference.py --run studies/grid --output .runtime/peer-reference-final.json",
+    "result": {
+      "passed": true,
+      "report_sha256": "eb63831bd402ce38db2b5c030b55f3912759bd5657e6fcc9ccd3b3fc0417b34c",
+      "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+      "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+      "cases": 81,
+      "raw_samples": 226285,
+      "accepted_cases": 81,
+      "max_threshold_metric_difference_ps": 9.094947017729282e-13,
+      "max_energy_difference_fj": 2.842170943040401e-14,
+      "scope": "Independent source/admission/raw-byte/display binding, NumPy threshold interpolation and trapezoid integration, native .measure, settling and timestep reconciliation. No application imports; not independent transistor physics or silicon validation.",
+      "verifier_sha256_lf": "a99b8999ddbd89db6320d44cb8aedaf277fc365cecbdce14169f539b478adab4"
+    },
+    "report_sha256": "98d1023d3a28cee1f125399b223aa6e8105500ffa7e2b4f1015bb16e72919bd7",
+    "numerical_results_equal_previous": true
+  }
+}

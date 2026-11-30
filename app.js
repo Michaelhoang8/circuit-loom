@@ -102,7 +102,7 @@ function graph(values) {
       const path = svg('path', {
         d: `M ${startX} ${startY} C ${startX + 35} ${startY}, ${endX - 35} ${endY}, ${endX} ${endY}`,
         fill: 'none',
-        stroke: values[dep] ? '#26885f' : '#b0bdb6',
+        stroke: values[dep] ? '#ef9a62' : '#798471',
         'stroke-width': values[dep] ? 2 : 1,
         'stroke-dasharray': n.type === 'dff' ? '4 4' : 'none',
         class: 'wire',
@@ -129,8 +129,8 @@ function graph(values) {
         width: 110,
         height: 46,
         rx: n.type === 'dff' ? 2 : 8,
-        fill: values[n.id] ? '#e1f1e7' : '#ffffff',
-        stroke: values[n.id] ? '#26885f' : '#a7b5ac',
+        fill: values[n.id] ? '#403426' : '#1b1e19',
+        stroke: values[n.id] ? '#ef9a62' : '#798471',
       }),
       svg('text', { x: p.x + 10, y: p.y + 18 }, n.id),
       svg('text', { x: p.x + 10, y: p.y + 34, class: 'kind' }, n.type.toUpperCase()),
@@ -168,7 +168,7 @@ function wave() {
         y1: 22,
         x2: left + i * cell,
         y2: height,
-        stroke: '#dce4df',
+        stroke: '#353c30',
       }),
     );
   });
@@ -184,7 +184,7 @@ function wave() {
       path += ` L ${x} ${y + (previous ? 0 : 20)} L ${x} ${y + (value ? 0 : 20)} L ${x + cell} ${y + (value ? 0 : 20)}`;
       previous = value;
     }
-    frag.append(svg('path', { d: path, fill: 'none', stroke: '#26885f', 'stroke-width': 2 }));
+    frag.append(svg('path', { d: path, fill: 'none', stroke: '#ef9a62', 'stroke-width': 2 }));
   });
   canvas.replaceChildren(frag);
   $('trace-info').textContent = trace.length
@@ -336,11 +336,19 @@ $('file').addEventListener('change', async () => {
   }
 });
 load(EXAMPLES.adder);
-function clearInspection(){
-  selected=null;
-  for(const node of $('graph').querySelectorAll('.node'))node.classList.remove('selected');
-  for(const wire of $('graph').querySelectorAll('.wire'))wire.classList.remove('connected','muted-wire');
-  $('inspector').textContent='Select a node to inspect its value and connections.';
+function clearInspection() {
+  selected = null;
+  for (const node of $('graph').querySelectorAll('.node')) node.classList.remove('selected');
+  for (const wire of $('graph').querySelectorAll('.wire'))
+    wire.classList.remove('connected', 'muted-wire');
+  $('inspector').textContent = 'Select a node to inspect its value and connections.';
 }
-$('graph').addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();clearInspection();}});
-$('graph').addEventListener('click',event=>{if(!event.target.closest('.node'))clearInspection();});
+$('graph').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    clearInspection();
+  }
+});
+$('graph').addEventListener('click', (event) => {
+  if (!event.target.closest('.node')) clearInspection();
+});

@@ -1,0 +1,41 @@
+{
+  "schema": "job-reference/v1",
+  "checked_utc": "2026-11-30",
+  "employer": "Ciena",
+  "role": "Mixed Signal IP Integration Engineer - New Grad",
+  "location": "Ottawa, Ontario, Canada",
+  "url": "https://ca.linkedin.com/jobs/view/mixed-signal-ip-integration-engineer-%E2%80%93-new-grad-at-ciena-4467630446",
+  "source_type": "Employer-attributed LinkedIn posting; this requisition was not verified on the primary careers host",
+  "status": "Recent historical reference. Latest indexed employer-attributed body says no longer accepting applications; direct retrieval returned 404. Earlier indexed observations varied. No current availability claim.",
+  "original_publication_date": "Not established from primary employer data; relative indexed dates are not an exact publication date.",
+  "summary": "Mixed-signal integration work includes simulation, timing handoff and block representations such as SPICE and Liberty. The role asks for an engineering degree, applied experience and substantial Cadence/digital-flow knowledge despite its new-graduate title.",
+  "primary_corroboration": {
+    "title": "Hardware Engineer - New Grad",
+    "requisition": "R031783",
+    "url": "https://ciena.wd5.myworkdayjobs.com/Careers/job/Ottawa/Hardware-Engineer---New-Grad_R031783",
+    "source_type": "Full indexed primary employer page, separately verified",
+    "location": "Ottawa",
+    "status": "Indexed page exposes Apply; current live availability and exact date not established",
+    "summary": "The different hardware role covers circuit fundamentals, hardware validation, timing and signal integrity analysis, test reports and scripting. Its broader board bring-up, laboratory equipment and interface work is outside this simulation project."
+  },
+  "mapping": [
+    {
+      "duty": "Simulation and verification",
+      "implementation": "Actual ngspice 47 transistor-level inv_1/nand2_1 experiments using pinned complete SKY130 dependency files."
+    },
+    {
+      "duty": "Timing handoff and representations",
+      "implementation": "Explicit input/output thresholds, load/slew conditions, independently reconciled waveforms and bounded timing-table exports."
+    },
+    {
+      "duty": "Python automation and engineering reports",
+      "implementation": "Owned serial native runs, reproducible source/provider identities, failure and refinement gates, auditable result exports."
+    }
+  ],
+  "outside_scope": [
+    "Cadence or Synopsys tool experience",
+    "Layout, extracted parasitics, DRC/LVS or place-and-route",
+    "Physical board bring-up or measured silicon",
+    "Full ASIC integration, signoff or production PDK qualification"
+  ]
+}

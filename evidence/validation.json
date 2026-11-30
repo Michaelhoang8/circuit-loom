@@ -1,0 +1,85 @@
+{
+  "recorded_utc": "2026-11-30T03:35:02.578085+00:00",
+  "implementation": {
+    "schema": "circuit-method/v1",
+    "sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+    "files": {
+      "loom/contract.py": "b173118da9c3cd9f3825568c05472ee977e2ceb065029e3ee5f3de347760a5c7",
+      "loom/source.py": "9c7144306b980ed86c01fccb5c38489b02a01ada54ec2c0eb71c3cb7b9d643c6",
+      "loom/analysis.py": "bf3a78b3c380329a3b581e04ca9871cab6300771d255b38e3f7c28372a3ba0a6",
+      "loom/native.py": "9baabee466fd3df6d317cdbadda080119740337c8397de77e1f2b49409054512",
+      "loom/guardian.py": "37f1e7c19d9df72c5cc8c1ded6200fbd47175f1b7b4fc7f6e6b46f84cb316792",
+      "loom/pipeline.py": "d42c2e74cf62d50472f532903f6cf380cad436e5f65c1f9d0a2e2e33a87bfa8f",
+      "loom/store.py": "427a0f76e47fb7950679ea40897332aaeb750782aa742f0f9ddece18ff1bae99",
+      "loom/service.py": "991c101f6cdfbcf1815a94d1852fa11dbbc9360b44b65e426564c0e2d3bd543f",
+      "loom/worker.py": "e0f255e4236316465544e69d9a531d82ee2112da74474edf489502a25b2c1f76",
+      "loom/export.py": "c67d8a9bf2431c50c5146cea748548f32d2aa76becbc48498385f955266a46a0"
+    }
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "executed_local": {
+    "python_unittest": {
+      "passed": 24,
+      "failed": 0,
+      "command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+      "scope": "Original HTTP plus actual temporary HTTP/SQLite/owner locks, strict inputs, source ownership, numerical formulas and publication/cancel boundaries. Final pass followed bounded-body rejection fix."
+    },
+    "node": {
+      "passed": 16,
+      "failed": 0,
+      "scope": "11 preserved digital-engine cases plus 5 actual-function UI race/edge/axis cases under host doubles; not browser execution."
+    },
+    "native_grid": {
+      "passed": 81,
+      "samples": 226285,
+      "independent_report": "evidence/grid-oracle.json"
+    },
+    "refinement": {
+      "points": 9,
+      "edge_comparisons": 36,
+      "report": "studies/qualification/qualification.json"
+    },
+    "native_rejection_recovery": {
+      "cases": 2,
+      "short_native_exit": 0,
+      "short_accepted": false,
+      "recovery_accepted": true
+    },
+    "liberty": {
+      "parsed_values": 324,
+      "report": "evidence/liberty-verification.json"
+    },
+    "mutations": {
+      "rejected": 19,
+      "report": "evidence/mutation-verification.json"
+    },
+    "native_lifecycle": {
+      "passed": 5,
+      "report": "evidence/lifecycle/qualification.json"
+    },
+    "browser_download_reconciliation": {
+      "reports": 2,
+      "csv_samples": 1620,
+      "cancelled_run_points": 33,
+      "report": "evidence/browser-export-verification.json",
+      "liberty_download_exact": true,
+      "legacy_trace_edges": 3
+    },
+    "ruff": "Passed source checks and formatting",
+    "syntax": "Node source checks passed"
+  },
+  "hosted": "Authored Windows/Linux native and actual-browser workflows; not yet executed for this rebuild at time of record. Root owns publication and hosted artifact retention.",
+  "browser": "Actual parent-operated CUA workflow complete: 14 JPEGs, two UI-created native point runs, one cancelled grid, six actual downloads, mobile and preserved legacy checks. See browser-session.json for chronology and bounded console scope. No local Playwright execution by implementation agent.",
+  "resolved_findings": [
+    "Native duration and step gates now run before publication, not only in independent verification.",
+    "External Liberty verification checks unique cell/pin/arc inventories, thresholds and unit mappings.",
+    "Windows owner failure and SQLite BEGIN timeout release handles; claim contention is retried visibly.",
+    "Stdin-EOF guardian reaps actual simulator after hard worker death.",
+    "Bounded POST body is consumed before origin/header rejection to avoid Windows TCP reset.",
+    "Shared output-edge state, explicit duration/input labels and extrema-aware voltage axis keep views aligned with native records."
+  ],
+  "finalized_utc": "2026-11-30T03:40:11.113446+00:00"
+}

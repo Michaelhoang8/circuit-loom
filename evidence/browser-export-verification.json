@@ -1,0 +1,550 @@
+{
+  "passed": true,
+  "reports": [
+    {
+      "file": "short-report.json",
+      "id": "e3df5562-7b19-4891-b1f4-694200b330ed",
+      "status": "review",
+      "sha256": "fcb6894c7e907b05717a6316461473932aabd5dc9d9cfe47ed1baf93cac4f2c7",
+      "independent_native_verification": {
+        "passed": true,
+        "report_sha256": "fcb6894c7e907b05717a6316461473932aabd5dc9d9cfe47ed1baf93cac4f2c7",
+        "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+        "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+        "cases": 1,
+        "raw_samples": 221,
+        "accepted_cases": 0,
+        "max_threshold_metric_difference_ps": 0.0,
+        "max_energy_difference_fj": 0.0,
+        "scope": "Independent source/admission/raw-byte/display binding, NumPy threshold interpolation and trapezoid integration, native .measure, settling and timestep reconciliation. No application imports; not independent transistor physics or silicon validation."
+      },
+      "events": [
+        {
+          "sequence": 1,
+          "job_id": "e3df5562-7b19-4891-b1f4-694200b330ed",
+          "at": "2026-11-30T03:28:40.812611+00:00",
+          "type": "admitted",
+          "detail": {
+            "payload_sha256": "eac380edfc9a9c26b0ec09ab275c0e2a87569ec0551ab3c8ec4ebcfe8e3237fc",
+            "points": 1
+          }
+        },
+        {
+          "sequence": 2,
+          "job_id": "e3df5562-7b19-4891-b1f4-694200b330ed",
+          "at": "2026-11-30T03:28:40.839446+00:00",
+          "type": "worker-claimed",
+          "detail": {
+            "token": "56f9cc65-bdc0-4406-a5b3-cdab87ef4efa"
+          }
+        },
+        {
+          "sequence": 3,
+          "job_id": "e3df5562-7b19-4891-b1f4-694200b330ed",
+          "at": "2026-11-30T03:28:41.366649+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 1,
+            "point": "nand-b-ss-200ps-30ff-short-window"
+          }
+        },
+        {
+          "sequence": 4,
+          "job_id": "e3df5562-7b19-4891-b1f4-694200b330ed",
+          "at": "2026-11-30T03:28:41.526840+00:00",
+          "type": "terminal",
+          "detail": {
+            "error": null,
+            "report_sha256": "fcb6894c7e907b05717a6316461473932aabd5dc9d9cfe47ed1baf93cac4f2c7",
+            "status": "review"
+          }
+        }
+      ]
+    },
+    {
+      "file": "recovery-report.json",
+      "id": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+      "status": "completed",
+      "sha256": "423b6837f1a4a178036ec4ade83dfdf52c523341df96288dacce0ef9a9157d01",
+      "independent_native_verification": {
+        "passed": true,
+        "report_sha256": "423b6837f1a4a178036ec4ade83dfdf52c523341df96288dacce0ef9a9157d01",
+        "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+        "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+        "cases": 1,
+        "raw_samples": 1620,
+        "accepted_cases": 1,
+        "max_threshold_metric_difference_ps": 7.958078640513122e-13,
+        "max_energy_difference_fj": 0.0,
+        "scope": "Independent source/admission/raw-byte/display binding, NumPy threshold interpolation and trapezoid integration, native .measure, settling and timestep reconciliation. No application imports; not independent transistor physics or silicon validation."
+      },
+      "events": [
+        {
+          "sequence": 5,
+          "job_id": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+          "at": "2026-11-30T03:30:12.334734+00:00",
+          "type": "admitted",
+          "detail": {
+            "payload_sha256": "e6cda232d5331fc24b73dc545c5ca8e477939642583eb08add6acb7a8876003a",
+            "points": 1
+          }
+        },
+        {
+          "sequence": 6,
+          "job_id": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+          "at": "2026-11-30T03:30:12.357982+00:00",
+          "type": "worker-claimed",
+          "detail": {
+            "token": "6350efe9-d4f9-4485-8a51-31e04914903f"
+          }
+        },
+        {
+          "sequence": 7,
+          "job_id": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+          "at": "2026-11-30T03:30:12.917067+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 1,
+            "point": "nand-b-ss-200ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 8,
+          "job_id": "05eeb533-681a-45df-8fcc-ab993328e4ed",
+          "at": "2026-11-30T03:30:13.048726+00:00",
+          "type": "terminal",
+          "detail": {
+            "error": null,
+            "report_sha256": "423b6837f1a4a178036ec4ade83dfdf52c523341df96288dacce0ef9a9157d01",
+            "status": "completed"
+          }
+        }
+      ],
+      "raw_download": {
+        "bytes": 167545,
+        "sha256": "38d8971484b4d468840059feea55cc962de1c81f692b30df761c28a077faa70c"
+      },
+      "csv_download": {
+        "bytes": 110152,
+        "sha256": "e1506bd646e3f0b2b7d62cdcf178b63f110dfc09b4b34e66c9fa49821fc8834d",
+        "rows": 1620,
+        "all_four_columns_exact": true
+      }
+    }
+  ],
+  "cancelled": [
+    {
+      "id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+      "completed": 33,
+      "total": 81,
+      "report_sha256": null,
+      "native_exit_receipts": 34,
+      "all_reaped": true,
+      "events": [
+        {
+          "sequence": 9,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:45.392868+00:00",
+          "type": "admitted",
+          "detail": {
+            "payload_sha256": "5ea7fdddcbc0af57199fd6f587b38228204a5741f8cf3a52354173c7e846098d",
+            "points": 81
+          }
+        },
+        {
+          "sequence": 10,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:45.429168+00:00",
+          "type": "worker-claimed",
+          "detail": {
+            "token": "ff611554-3df8-4ccd-9d46-274e7071d75f"
+          }
+        },
+        {
+          "sequence": 11,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:45.969103+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 1,
+            "point": "inv-a-ff-20ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 12,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:46.353631+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 2,
+            "point": "inv-a-ff-20ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 13,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:46.733251+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 3,
+            "point": "inv-a-ff-20ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 14,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:47.107586+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 4,
+            "point": "inv-a-ff-80ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 15,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:47.391219+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 5,
+            "point": "inv-a-ff-80ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 16,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:47.671309+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 6,
+            "point": "inv-a-ff-80ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 17,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:48.082653+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 7,
+            "point": "inv-a-ff-200ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 18,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:48.428704+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 8,
+            "point": "inv-a-ff-200ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 19,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:48.716465+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 9,
+            "point": "inv-a-ff-200ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 20,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:49.153820+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 10,
+            "point": "inv-a-tt-20ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 21,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:49.629481+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 11,
+            "point": "inv-a-tt-20ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 22,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:50.004903+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 12,
+            "point": "inv-a-tt-20ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 23,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:50.357586+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 13,
+            "point": "inv-a-tt-80ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 24,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:50.765152+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 14,
+            "point": "inv-a-tt-80ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 25,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:51.041763+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 15,
+            "point": "inv-a-tt-80ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 26,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:51.322762+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 16,
+            "point": "inv-a-tt-200ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 27,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:51.566258+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 17,
+            "point": "inv-a-tt-200ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 28,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:51.851602+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 18,
+            "point": "inv-a-tt-200ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 29,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:52.205805+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 19,
+            "point": "inv-a-ss-20ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 30,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:52.574133+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 20,
+            "point": "inv-a-ss-20ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 31,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:52.917235+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 21,
+            "point": "inv-a-ss-20ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 32,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:53.232383+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 22,
+            "point": "inv-a-ss-80ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 33,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:53.521679+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 23,
+            "point": "inv-a-ss-80ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 34,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:53.892428+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 24,
+            "point": "inv-a-ss-80ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 35,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:54.177231+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 25,
+            "point": "inv-a-ss-200ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 36,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:54.456371+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 26,
+            "point": "inv-a-ss-200ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 37,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:54.706468+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 27,
+            "point": "inv-a-ss-200ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 38,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:55.133467+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 28,
+            "point": "nand-a-ff-20ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 39,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:55.561517+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 29,
+            "point": "nand-a-ff-20ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 40,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:55.940183+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 30,
+            "point": "nand-a-ff-20ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 41,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:56.219462+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 31,
+            "point": "nand-a-ff-80ps-3ff-standard"
+          }
+        },
+        {
+          "sequence": 42,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:56.494316+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 32,
+            "point": "nand-a-ff-80ps-10ff-standard"
+          }
+        },
+        {
+          "sequence": 43,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:56.824715+00:00",
+          "type": "point-reconciled",
+          "detail": {
+            "completed": 33,
+            "point": "nand-a-ff-80ps-30ff-standard"
+          }
+        },
+        {
+          "sequence": 44,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:56.906758+00:00",
+          "type": "cancel-requested",
+          "detail": {}
+        },
+        {
+          "sequence": 45,
+          "job_id": "910b8af8-737f-407e-9e81-b615afc1bd5c",
+          "at": "2026-11-30T03:30:56.976199+00:00",
+          "type": "terminal",
+          "detail": {
+            "error": "Cancellation reached the owned native process",
+            "report_sha256": null,
+            "status": "cancelled"
+          }
+        }
+      ]
+    }
+  ],
+  "liberty_download": {
+    "file": "baseline-ss.lib",
+    "bytes": 4308,
+    "sha256": "a95af00e77c8f682d12d75d217c38c49d2413738828cab0c548e15babc3e76e6",
+    "exact_retained_export": true,
+    "external_parse_and_table_reconciliation": {
+      "passed": true,
+      "parser": "liberty-parser 0.0.29 (GPL-3.0-or-later), test-only",
+      "libraries": 3,
+      "parsed_timing_values": 324,
+      "sha256": {
+        "ff.lib": "24a464b3e540330e5da5b53210501dc8ea9941ddcf3960dd6804b034d84ef0a1",
+        "tt.lib": "0bdedadcfaaecc3351b4edbafdf8d8eaa6f0b028f3ce73bb2f105e06b6cfa076",
+        "ss.lib": "a95af00e77c8f682d12d75d217c38c49d2413738828cab0c548e15babc3e76e6"
+      },
+      "scope": "External Liberty grammar parse plus exact axes, units, conditions, negative-unate arcs and all 324 rounded table values. Not a complete library or STA signoff."
+    }
+  },
+  "legacy_trace_download": {
+    "file": "legacy-shift-trace.csv",
+    "bytes": 249,
+    "sha256": "0f3cb608f717754df25b0f4c39d00ceb3932837089cd8324b5a9ffe33965aec4",
+    "clock_edges": 3,
+    "data_inputs": [
+      1,
+      0,
+      0
+    ],
+    "final_q0_q1_q2": [
+      0,
+      0,
+      1
+    ],
+    "independent_simultaneous_recurrence": true
+  },
+  "scope": "Exact actual-browser report/raw/CSV bytes against immutable native snapshots, independent raw-waveform processing and read-only SQLite audit. The downloaded SS Liberty is byte-equal to the retained export; external parsing verifies all three retained libraries. Legacy CSV is independently replayed using simultaneous register updates. Reap receipts are verified here; live-process absence is recorded separately at snapshot time."
+}

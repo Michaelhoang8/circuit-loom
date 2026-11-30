@@ -1,0 +1,21 @@
+{
+  "version": "47",
+  "release_date": "2026-08-11",
+  "official_download_page": "https://ngspice.sourceforge.io/download.html",
+  "archives": [
+    {
+      "file": "ngspice-47_64.7z",
+      "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47_64.7z/download",
+      "sha256": "59225971bd68cdd1199443649aa4615a9e6d684933f205ab49006a3942518f5a",
+      "bytes": 13814879
+    },
+    {
+      "file": "ngspice-47.tar.gz",
+      "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47.tar.gz/download",
+      "sha256": "894e649651f1838a14095e5a5439e7d3aa63e87ede14d283173fda4fcdef675f",
+      "bytes": 13105136
+    }
+  ],
+  "license": "Original complete COPYING retained; mixed component licensing, not an all-MIT claim. Executables are downloaded/build locally and not committed.",
+  "copying_sha256": "6d939001e899ede403277fb37124c2af6f1cf92926465cd8f4bf59859e06f579"
+}

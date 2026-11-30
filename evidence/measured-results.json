@@ -1,0 +1,69 @@
+{
+  "recorded_utc": "2026-11-30T03:21:40.315422+00:00",
+  "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+  "native_grid": {
+    "cases": 81,
+    "samples": 226285,
+    "accepted": 81,
+    "ranges": {
+      "delay_fall_ps": {
+        "min": 13.465845148951814,
+        "max": 391.07301292302753
+      },
+      "delay_rise_ps": {
+        "min": 26.986255129460066,
+        "max": 439.72667245693685
+      },
+      "transition_fall_ps": {
+        "min": 14.463205217871803,
+        "max": 604.817546487584
+      },
+      "transition_rise_ps": {
+        "min": 36.184562351851724,
+        "max": 702.6397745054225
+      },
+      "delivered_energy_fj": {
+        "min": 9.923247663683327,
+        "max": 122.69610873773304
+      }
+    }
+  },
+  "refinement": {
+    "points": 9,
+    "edge_comparisons": 36,
+    "largest_absolute_difference": {
+      "arc": "nand-a",
+      "corner": "ff",
+      "metric": "transition_fall_ps",
+      "absolute_difference_ps": 0.26989059286036365,
+      "bound_ps": 0.645540297897002
+    },
+    "maximum_fraction_of_declared_bound": 0.4208194200748002
+  },
+  "failures": {
+    "short_window_native_exit": 0,
+    "short_window_accepted": false,
+    "recovery_accepted": true
+  },
+  "liberty": {
+    "passed": true,
+    "parser": "liberty-parser 0.0.29 (GPL-3.0-or-later), test-only",
+    "libraries": 3,
+    "parsed_timing_values": 324,
+    "sha256": {
+      "ff.lib": "24a464b3e540330e5da5b53210501dc8ea9941ddcf3960dd6804b034d84ef0a1",
+      "tt.lib": "0bdedadcfaaecc3351b4edbafdf8d8eaa6f0b028f3ce73bb2f105e06b6cfa076",
+      "ss.lib": "a95af00e77c8f682d12d75d217c38c49d2413738828cab0c548e15babc3e76e6"
+    },
+    "scope": "External Liberty grammar parse plus exact axes, units, conditions, negative-unate arcs and all 324 rounded table values. Not a complete library or STA signoff."
+  },
+  "mutation_cases": 19,
+  "lifecycle_cases": [
+    "timeout",
+    "direct-cancel",
+    "user-cancel",
+    "parent-eof",
+    "hard-worker-loss"
+  ],
+  "scope": "Executed local Windows native evidence. Hosted cross-platform/browser workflow is authored and pending publication; local parent-operated browser review is recorded separately."
+}
