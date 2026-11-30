@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "parser": "liberty-parser 0.0.29 (GPL-3.0-or-later), test-only",
+  "libraries": 3,
+  "parsed_timing_values": 324,
+  "sha256": {
+    "ff.lib": "24a464b3e540330e5da5b53210501dc8ea9941ddcf3960dd6804b034d84ef0a1",
+    "tt.lib": "0bdedadcfaaecc3351b4edbafdf8d8eaa6f0b028f3ce73bb2f105e06b6cfa076",
+    "ss.lib": "a95af00e77c8f682d12d75d217c38c49d2413738828cab0c548e15babc3e76e6"
+  },
+  "scope": "External Liberty grammar parse plus exact axes, units, conditions, negative-unate arcs and all 324 rounded table values. Not a complete library or STA signoff."
+}

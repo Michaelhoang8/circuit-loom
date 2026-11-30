@@ -1,0 +1,102 @@
+{
+  "schema": "circuit-source/v1",
+  "repositories": {
+    "pr": {
+      "repository": "google/skywater-pdk-libs-sky130_fd_pr",
+      "commit": "f62031a1be9aefe902d6d54cddd6f59b57627436",
+      "status": "Publisher Google repository archived April 2024; immutable source reference, not a maintained foundry release claim."
+    },
+    "hd": {
+      "repository": "google/skywater-pdk-libs-sky130_fd_sc_hd",
+      "commit": "ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1",
+      "status": "Publisher Google repository archived April 2024; immutable source reference, not a maintained foundry release claim."
+    }
+  },
+  "files": [
+    {
+      "file": "pr/LICENSE",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__ff.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__ff.pm3.spice",
+      "bytes": 1113856,
+      "sha256": "6b7859f53968eb8bd82a8febb6ab252bb98c550b6f2c3f743db9d9728c304405",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.pm3.spice",
+      "bytes": 1109307,
+      "sha256": "3d706d50cf2e57175aea78bcf27e4ee07d9f750b154a4b06e6090531364a831b",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__ss.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__ss.pm3.spice",
+      "bytes": 1112058,
+      "sha256": "5280e1a07ed54547a4393008dccc4c3c1640920a5741f507ad7db9467b809114",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice",
+      "bytes": 962,
+      "sha256": "24a3b29d7d7f26f99098811c31eb5497950a3aed520ab83768a96f35467fe818",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__ff.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__ff.pm3.spice",
+      "bytes": 1318660,
+      "sha256": "6bb3e467fd1ea6eebe0831a8844b381e507165a6c7bab4affb4fb5b87e39e9d0",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__tt.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__tt.pm3.spice",
+      "bytes": 1314282,
+      "sha256": "f575eef5caea7f9638fa7e1b0078aedcf6d8513f5499b5bb79399186557881f2",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__ss.pm3.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__ss.pm3.spice",
+      "bytes": 1318479,
+      "sha256": "5954e8e5e14dee0153f39fb2c9ae74aa3a69621ec8098e18266b2fa049e4841c",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "pr/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_pr/f62031a1be9aefe902d6d54cddd6f59b57627436/cells/pfet_01v8_hvt/sky130_fd_pr__pfet_01v8_hvt__mismatch.corner.spice",
+      "bytes": 1039,
+      "sha256": "05e258ab6724c8276cc058f6dba732e8024c5f0bb79ff3131ca219143491d631",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "hd/LICENSE",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_sc_hd/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "hd/cells/inv/sky130_fd_sc_hd__inv_1.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_sc_hd/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/inv/sky130_fd_sc_hd__inv_1.spice",
+      "bytes": 813,
+      "sha256": "1099e3641c46d241852db47974540b3ad161e20e01b74f2fd5cc152627011909",
+      "license": "Apache-2.0"
+    },
+    {
+      "file": "hd/cells/nand2/sky130_fd_sc_hd__nand2_1.spice",
+      "url": "https://raw.githubusercontent.com/google/skywater-pdk-libs-sky130_fd_sc_hd/ac7fb61f06e6470b94e8afdf7c25268f62fbd7b1/cells/nand2/sky130_fd_sc_hd__nand2_1.spice",
+      "bytes": 953,
+      "sha256": "1e2261e7a2f4e20b2ecbde8d1f16fe2071281487a83aa03846bb9f68b61ad30d",
+      "license": "Apache-2.0"
+    }
+  ],
+  "scope": "Complete binned model files for only nfet_01v8 and pfet_01v8_hvt at ff/tt/ss, their deterministic mismatch parameter definitions, and inv_1/nand2_1 transistor netlists. Authored simulation conditions; no PDK redistribution beyond this complete dependency subset, no extracted layout parasitics or silicon measurement."
+}

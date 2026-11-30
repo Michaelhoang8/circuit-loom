@@ -83,7 +83,7 @@ def main():
                 "--with-x=no",
                 "--with-readline=no",
                 "--disable-osdi",
-                "--disable-xspice",
+                "--enable-xspice",
                 "CFLAGS=-O2",
             ],
             ["make", "-j2"],

@@ -105,7 +105,10 @@ def main():
     for path in sorted(ROOT.rglob("*")):
         if (
             not path.is_file()
-            or any(part in skip for part in path.relative_to(ROOT).parts)
+            or (
+                path.relative_to(ROOT).parts[0] != "evidence"
+                and any(part in skip for part in path.relative_to(ROOT).parts)
+            )
             or path.name == "file-inventory.json"
         ):
             continue

@@ -1,0 +1,90 @@
+/* Authored modeled timing subset. Not a complete or signoff library.
+   Source 1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072; method 5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465.
+   No pin capacitance, internal power, leakage tables, layout parasitics or constraints. */
+library (circuit_loom_ss) {
+  delay_model : table_lookup;
+  time_unit : "1ns";
+  voltage_unit : "1V";
+  current_unit : "1mA";
+  capacitive_load_unit (1,pf);
+  nom_voltage : 1.6;
+  nom_temperature : 100;
+  input_threshold_pct_rise : 50;
+  input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 10;
+  slew_upper_threshold_pct_rise : 90;
+  slew_lower_threshold_pct_fall : 10;
+  slew_upper_threshold_pct_fall : 90;
+  lu_table_template (slew_load) {
+    variable_1 : input_net_transition;
+    variable_2 : total_output_net_capacitance;
+    index_1 ("0.02, 0.08, 0.2");
+    index_2 ("0.003, 0.01, 0.03");
+  }
+  cell (sky130_fd_sc_hd__inv_1) {
+    pin (A) { direction : input; }
+    pin (Y) { direction : output; function : "!A";
+      timing () {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        timing_type : combinational;
+        cell_rise (slew_load) {
+          values ("0.0580546234053, 0.13647628515, 0.357529084647", "0.0788855220141, 0.157956014122, 0.379718531193", "0.123585375894, 0.202276528627, 0.424467838643");
+        }
+        cell_fall (slew_load) {
+          values ("0.0322893798439, 0.0693670367368, 0.174108614295", "0.0528237401068, 0.0903648985395, 0.19536368927", "0.0868397249334, 0.132869539999, 0.238065884286");
+        }
+        rise_transition (slew_load) {
+          values ("0.0828400792886, 0.238633507442, 0.683774311703", "0.0835510615597, 0.23863507837, 0.683788090482", "0.101198226434, 0.242428937325, 0.68378807052");
+        }
+        fall_transition (slew_load) {
+          values ("0.0366866383097, 0.107530019309, 0.309945935906", "0.0413882049488, 0.108137313138, 0.309971560664", "0.065585382184, 0.122544804724, 0.312094051413");
+        }
+      }
+    }
+  }
+  cell (sky130_fd_sc_hd__nand2_1) {
+    pin (A) { direction : input; }
+    pin (B) { direction : input; }
+    pin (Y) { direction : output; function : "!(A & B)";
+      timing () {
+        related_pin : "A";
+        timing_sense : negative_unate;
+        timing_type : combinational;
+        when : "B";
+        cell_rise (slew_load) {
+          values ("0.0622481604561, 0.140645201108, 0.361696338714", "0.0828140045013, 0.162278364845, 0.38407697462", "0.12705703719, 0.206327720029, 0.428839952063");
+        }
+        cell_fall (slew_load) {
+          values ("0.0581691728144, 0.129602780556, 0.331675656662", "0.0755977823102, 0.148053535683, 0.350679546397", "0.112140419298, 0.185864334334, 0.389102464751");
+        }
+        rise_transition (slew_load) {
+          values ("0.0890624463614, 0.244858712151, 0.689999578966", "0.089323384723, 0.244889551793, 0.690008152825", "0.105509061567, 0.24791206674, 0.690006729673");
+        }
+        fall_transition (slew_load) {
+          values ("0.0792998222617, 0.215537368347, 0.604800807407", "0.080225156123, 0.215582753035, 0.604816703452", "0.0977529967267, 0.221085076283, 0.604806079308");
+        }
+      }
+      timing () {
+        related_pin : "B";
+        timing_sense : negative_unate;
+        timing_type : combinational;
+        when : "A";
+        cell_rise (slew_load) {
+          values ("0.0727167136794, 0.15098722613, 0.372259677389", "0.0941273456101, 0.172960046002, 0.394587304118", "0.138791833027, 0.217729343193, 0.439726672457");
+        }
+        cell_fall (slew_load) {
+          values ("0.0637999982946, 0.135027241389, 0.337037328382", "0.0816380960635, 0.153704176668, 0.356147404663", "0.114609631453, 0.188009000235, 0.391073012923");
+        }
+        rise_transition (slew_load) {
+          values ("0.101137459037, 0.257155173668, 0.702631128777", "0.101166069245, 0.257181811539, 0.702639774505", "0.113901619011, 0.259646865538, 0.70263886496");
+        }
+        fall_transition (slew_load) {
+          values ("0.0792910257502, 0.215538718978, 0.604801472075", "0.0796421807372, 0.215577811189, 0.604817546488", "0.0890069803048, 0.218930814126, 0.604817456355");
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source_archive": {
+    "file": "ngspice-47_64.7z",
+    "url": "https://sourceforge.net/projects/ngspice/files/ng-spice-rework/47/ngspice-47_64.7z/download",
+    "sha256": "59225971bd68cdd1199443649aa4615a9e6d684933f205ab49006a3942518f5a",
+    "bytes": 13814879
+  },
+  "commands": [
+    [
+      "C:\\ProgramData\\Chocolatey\\bin\\7z.EXE",
+      "x",
+      "ngspice-47_64.7z",
+      "-o.runtime/ngspice",
+      "-y"
+    ]
+  ],
+  "version_output": "******\n** ngspice-47 : Circuit level simulation program\n** Compiled with KLU Direct Linear Solver\n** The U. C. Berkeley CAD Group\n** Copyright 1985-1994, Regents of the University of California.\n** Copyright 2001-2026, The ngspice team.\n** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html\n** Please file your bug-reports at https://ngspice.sourceforge.io/bugrep.html\n** Creation Date: Aug 11 2026   13:55:25\n******\n",
+  "executable_sha256": "22d5cae2bd32b2e39157a8d27bf457122f68285b72a9ebefdf41551b628233ab",
+  "license": "See sources/ngspice/COPYING for the complete component notices"
+}
