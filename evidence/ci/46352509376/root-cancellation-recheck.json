@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "job_id": "ae741201-9b8f-4af4-95a7-ead8f6542f23",
+  "status": "cancelled",
+  "report_sha256": null,
+  "cancel_request_events": 1,
+  "scope": "Read-only query of original hosted SQLite artifact; one cancellation intent and no verified report. Does not recreate native execution."
+}

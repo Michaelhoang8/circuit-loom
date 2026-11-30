@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "report_sha256": "603f1b969b636b2499339027a34bb081667e6cb4c85aaebc3a2233881b14a753",
+  "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+  "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+  "cases": 1,
+  "raw_samples": 221,
+  "accepted_cases": 0,
+  "max_threshold_metric_difference_ps": 0.0,
+  "max_energy_difference_fj": 0.0,
+  "scope": "Independent source/admission/raw-byte/display binding, NumPy threshold interpolation and trapezoid integration, native .measure, settling and timestep reconciliation. No application imports; not independent transistor physics or silicon validation.",
+  "verifier_sha256_lf": "a99b8999ddbd89db6320d44cb8aedaf277fc365cecbdce14169f539b478adab4"
+}

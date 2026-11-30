@@ -4,6 +4,8 @@ A local standard-cell characterization workbench using **ngspice 47** and pinned
 
 The original digital logic simulator remains at `/legacy`; its Boolean and simultaneous-register semantics are preserved.
 
+[Actual browser recording](evidence/ci/46352509376/browser-workflow.mp4) · [Hosted workflow proof](evidence/ci/46352509376/actual-browser-workflow/workflow.json) · [Native and browser CI](https://github.com/Michaelhoang8/circuit-loom/actions/runs/46352509376)
+
 ## What runs
 
 - Two publisher cell netlists: `sky130_fd_sc_hd__inv_1` and `sky130_fd_sc_hd__nand2_1`. The NAND has separate A-to-Y and B-to-Y arcs with the other input high.

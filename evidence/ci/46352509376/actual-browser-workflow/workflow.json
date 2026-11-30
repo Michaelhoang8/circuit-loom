@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checks": [
+    "retained native waveform and frame-specific exports ready",
+    "waveform and surface share one explicit output edge",
+    "nine real delay values map linearly to the displayed scale",
+    "actual short-window native run withheld missing metrics and Liberty",
+    "actual recovery run and native attachment download retain selected conditions",
+    "actual queued/running grid cancellation has no exported report",
+    "390px layout has no page overflow and a full-width pin schematic",
+    "preserved logic bench loads with bundled typography"
+  ],
+  "errors": [],
+  "unexpected_http": [],
+  "unexpected_console": [],
+  "handled_cancellation_conflicts": [],
+  "handled_conflict_console": [],
+  "cancelled_run": {
+    "id": "ae741201-9b8f-4af4-95a7-ead8f6542f23",
+    "status": "cancelled",
+    "report_sha256": null,
+    "cancel_request_events": 1
+  },
+  "mobile": {
+    "client": 390,
+    "scroll": 390,
+    "font": "Saira, sans-serif",
+    "schematic": 332
+  },
+  "browser_report_sha256": "2fba92f4879ebfd75f7ff07134519537104df3cabd1c42af16be24aa6eb51f68",
+  "run_id": "b2ba00ba-3eec-499c-a564-e869ab6e2b24",
+  "source_sha256": "1ae0cf8c8c2e50501b74816af9af3c73f07bf7f3923ece32eb3b3f611bad0072",
+  "implementation_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
+  "scope": "Actual hosted Chromium and native ngspice run, rejection/recovery/cancellation, saved attachment and video. No silicon, STA or hardware execution."
+}
