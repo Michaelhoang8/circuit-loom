@@ -69,7 +69,7 @@ The NumPy oracle imports no application helpers. It parses the saved ASCII vecto
 
 - [Native grid and waveforms](studies/grid/) and [refinement/failure cases](studies/qualification/).
 - [Independent reconciliation](evidence/grid-oracle.json), [Liberty checks](evidence/liberty-verification.json), [corruption checks](evidence/mutation-verification.json), [actual lifecycle drills](evidence/lifecycle/qualification.json).
-- [Architecture and measurement contract](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [provenance](docs/PROVENANCE.md), [interview notes](docs/INTERVIEW.md), [original logic bench](docs/LEGACY.md), [hosted workflow scope](docs/CI.md).
+- [Architecture and measurement contract](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [provenance](docs/PROVENANCE.md), [original logic bench](docs/LEGACY.md), [hosted workflow scope](docs/CI.md).
 
 ## Actual running app
 
@@ -132,7 +132,5 @@ Preserved digital logic workbench in its dark theme.
 Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.
 
 ## Job reference
-
-Selected simulation, timing-data and scripting duties come from Ciena's employer-attributed **Mixed-Signal IP Integration Engineer – New Grad** reference in Ottawa. That LinkedIn posting is historical; a different official **Hardware Engineer – New Grad** posting corroborates related validation duties, not the identity of the mixed-signal vacancy. The [job-source record](docs/job-source.json) preserves this distinction and access limits. No employment, Cadence experience, board validation or eligibility is implied.
 
 Original code is MIT. SKY130 is Apache-2.0; fonts are SIL OFL; ngspice has the component licences in its original COPYING. Optional test-only `liberty-parser` is GPL-3.0-or-later. See [provenance](docs/PROVENANCE.md).

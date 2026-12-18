@@ -57,18 +57,6 @@
       "mode": "LF-normalized text"
     },
     {
-      "file": "docs/INTERVIEW.md",
-      "bytes": 2236,
-      "sha256": "222865a3acd4d7497fcdc4c25f19b64def3cc34faeea9a3a71cf8945843041d5",
-      "mode": "LF-normalized text"
-    },
-    {
-      "file": "docs/job-source.json",
-      "bytes": 2652,
-      "sha256": "9a6ac694f39383ab41c6a7adc47824995073e84fc4c3556b4695587d4aa1b80e",
-      "mode": "LF-normalized text"
-    },
-    {
       "file": "docs/LEGACY.md",
       "bytes": 5638,
       "sha256": "7f84469215126eace127023bac3e84d69eb32f3dcbfb9fe67a767e3fa06fcfcd",
