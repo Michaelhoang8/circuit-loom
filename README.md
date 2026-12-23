@@ -131,6 +131,6 @@ Preserved digital logic workbench in its dark theme.
 
 Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.
 
-## Job reference
+## License
 
 Original code is MIT. SKY130 is Apache-2.0; fonts are SIL OFL; ngspice has the component licences in its original COPYING. Optional test-only `liberty-parser` is GPL-3.0-or-later. See [provenance](docs/PROVENANCE.md).
