@@ -72,7 +72,7 @@
     "syntax": "Node source checks passed"
   },
   "hosted": "Authored Windows/Linux native and actual-browser workflows; not yet executed for this rebuild at time of record. Root owns publication and hosted artifact retention.",
-  "browser": "Actual parent-operated CUA workflow complete: 14 JPEGs, two UI-created native point runs, one cancelled grid, six actual downloads, mobile and preserved legacy checks. See browser-session.json for chronology and bounded console scope. No local Playwright execution by implementation agent.",
+  "browser": "Actual browser workflow complete: 14 JPEGs, two UI-created native point runs, one cancelled grid, six actual downloads, mobile and preserved legacy checks. See browser-session.json for chronology and bounded console scope. No local Playwright execution.",
   "resolved_findings": [
     "Native duration and step gates now run before publication, not only in independent verification.",
     "External Liberty verification checks unique cell/pin/arc inventories, thresholds and unit mappings.",

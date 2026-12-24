@@ -52,8 +52,8 @@
     },
     {
       "file": "docs/CI.md",
-      "bytes": 2177,
-      "sha256": "146944ef230c43eb59422ea665ee4797d5928999c8ea69b5ff4fe15754ad6910",
+      "bytes": 2161,
+      "sha256": "0883b1fd92a6edfd7ffc58664392489715b2b649e138bf93faea266320c14b56",
       "mode": "LF-normalized text"
     },
     {
@@ -2242,8 +2242,8 @@
     },
     {
       "file": "evidence/browser-session.json",
-      "bytes": 8654,
-      "sha256": "37a9808481aeb58176b7841a9629752bc876d1dd2c566283ee2b3f73d0ca1390",
+      "bytes": 8645,
+      "sha256": "9b48c7fabc484df8efec96ab7bcf7c72296ca7455931680f22007995731a53b5",
       "mode": "raw"
     },
     {
@@ -20284,8 +20284,8 @@
     },
     {
       "file": "evidence/measured-results.json",
-      "bytes": 2201,
-      "sha256": "e92c435acb6aa944f348740c1bbc76750452fe16727109ddbbca9a7e5bbe5620",
+      "bytes": 2185,
+      "sha256": "8e0e325a7c602272d1ffaa4932c1307f210f53ef189addb2669bef65cd960b3e",
       "mode": "LF-normalized text"
     },
     {
@@ -20374,8 +20374,8 @@
     },
     {
       "file": "evidence/validation.json",
-      "bytes": 4557,
-      "sha256": "497c5e341cfb90916cabfcfb57cd8f1cf964a92c9fa49d889d139d43f16cdb5d",
+      "bytes": 4521,
+      "sha256": "898ae401f5909ce89e25b4eadcb20e27db292bdf6430c49875146b1ff71f2f1d",
       "mode": "LF-normalized text"
     },
     {
@@ -20500,8 +20500,8 @@
     },
     {
       "file": "scripts/finalize_evidence.py",
-      "bytes": 4760,
-      "sha256": "57cd67dc3d35e7d016a43b4d72e61180d0c53adf818c400f5f07b9d3c2125500",
+      "bytes": 4744,
+      "sha256": "c6c298cf61dd215403f23726305457226e0e341c36500048671ab7ab6642dfcf",
       "mode": "LF-normalized text"
     },
     {
@@ -20524,8 +20524,8 @@
     },
     {
       "file": "scripts/verify_browser_exports.py",
-      "bytes": 10027,
-      "sha256": "d5ee019abe2e7190d5a15395ecefb14b1de91d793e00ee7642c0bd88ab5cdc07",
+      "bytes": 10011,
+      "sha256": "f824e69eb2156c68a0a1f18f16cebaa00b4752213fde4bb784962b9b1c4788f7",
       "mode": "LF-normalized text"
     },
     {

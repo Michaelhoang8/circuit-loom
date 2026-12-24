@@ -1,4 +1,4 @@
-"""Read-only reconciliation of parent-operated browser downloads and saved ledger."""
+"""Read-only reconciliation of browser downloads and saved ledger."""
 
 import argparse
 import csv

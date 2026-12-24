@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-11-30T03:39:37.845930+00:00",
-  "kind": "Actual local app/browser QA, operated by parent agent through CUA; not mockups or local Playwright execution",
+  "kind": "Actual local app/browser QA, operated in a local browser; not mockups or local Playwright execution",
   "capture_clock": "Capture ordering and actions were reported by the parent. No exact per-image capture timestamps are inferred from file modification times.",
   "url": "http://127.0.0.1:8923",
   "method_sha256": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",

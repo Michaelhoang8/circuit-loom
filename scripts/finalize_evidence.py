@@ -64,7 +64,7 @@ def main():
                 )
     session = ROOT / "evidence/browser-session.json"
     if args.require_browser and not session.exists():
-        raise ValueError("Actual parent-operated browser session record is required")
+        raise ValueError("Actual browser session record is required")
     screenshots = []
     for path in sorted((ROOT / "docs/screenshots").glob("*.jpg")):
         with Image.open(path) as image:
