@@ -3,31 +3,30 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Circuit Loom</title>
+    <title>Switch timer</title>
     <link rel="stylesheet" href="/assets/style.css" />
   </head>
   <body>
     <header>
-      <a class="brand" href="/">Circuit Loom<span>Cell characterization</span></a>
-      <div class="provider">NGSPICE 47 <span>SKY130 / HD</span></div>
-      <nav>
-        <button id="history-open">Runs</button><button id="source-open">Source</button
-        ><a href="/legacy">Logic bench</a
-        ><button class="primary" id="configure-open">Characterize</button>
+      <a class="brand" href="/">Switch timer<span>How fast is one switch in a chip?</span></a>
+            <nav>
+        <button id="history-open">Saved runs</button><button id="source-open">The models</button
+        ><a href="/relay/">Relay race</a><a href="/legacy">Logic bench</a
+        ><button class="primary" id="configure-open">New run</button>
       </nav>
     </header>
     <main>
       <div class="statusline">
-        <span id="run-name">Loading native records</span><span id="run-status" role="status"></span>
+        <span id="run-name">Loading</span><span id="run-status" role="status"></span>
       </div>
-      <section class="instrument" aria-label="Characterization instrument">
+      <section class="instrument" aria-label="Timing one switch">
         <div class="schematic-zone">
           <div class="cell-choice">
-            <label for="arc">Timing arc</label
+            <label for="arc">Switch</label
             ><select id="arc">
-              <option value="inv-a">INV · A → Y</option>
-              <option value="nand-a">NAND2 · A → Y</option>
-              <option value="nand-b">NAND2 · B → Y</option></select
+              <option value="inv-a">Inverter</option>
+              <option value="nand-a">NAND, first input</option>
+              <option value="nand-b">NAND, second input</option></select
             ><span id="cell-name">sky130_fd_sc_hd__inv_1</span>
           </div>
           <svg
@@ -37,148 +36,145 @@
             aria-label="Inverter pin schematic"
           ></svg>
           <div class="conditions">
-            <div class="corners" aria-label="Process corner">
-              <button data-corner="ff">FF<span>−40°C · 1.95 V</span></button
-              ><button data-corner="tt" aria-pressed="true">TT<span>25°C · 1.80 V</span></button
-              ><button data-corner="ss">SS<span>100°C · 1.60 V</span></button>
+            <div class="corners" aria-label="Conditions">
+              <button data-corner="ff">Cold<span>−40°C, 1.95 V</span></button
+              ><button data-corner="tt" aria-pressed="true">Ordinary<span>25°C, 1.80 V</span></button
+              ><button data-corner="ss">Hot<span>100°C, 1.60 V</span></button>
             </div>
             <div class="condition-fields">
               <label
-                >Input slew<select id="slew">
+                >How slowly it’s pushed<select id="slew">
                   <option value="20">20 ps</option>
                   <option value="80" selected>80 ps</option>
                   <option value="200">200 ps</option></select
-                ><small>10–90%</small></label
+                ><small>time from 10% to 90%</small></label
               ><label
-                >Output load<select id="load">
+                >Load to fill<select id="load">
                   <option value="3">3 fF</option>
                   <option value="10" selected>10 fF</option>
                   <option value="30">30 fF</option></select
-                ><small>lumped capacitor</small></label
+                ><small>femtofarads</small></label
               >
             </div>
           </div>
         </div>
         <div class="plot-toolbar">
           <div class="tabs">
-            <button data-view="wave" aria-pressed="true">Waveforms</button
-            ><button data-view="surface">Timing surface</button>
+            <button data-view="wave" aria-pressed="true">Voltage</button
+            ><button data-view="surface">All nine times</button>
           </div>
           <div id="zoom-controls">
-            <button data-zoom="fall" aria-pressed="true">Output fall</button
-            ><button data-zoom="rise">Output rise</button
-            ><button data-zoom="all">8 ns cycle</button>
+            <button data-zoom="fall" aria-pressed="true">Turning off</button
+            ><button data-zoom="rise">Turning on</button
+            ><button data-zoom="all">Whole 8 ns</button>
           </div>
           <span class="legend"><i class="input"></i>Input <i class="output"></i>Output</span>
         </div>
         <section id="wave-view">
           <div class="canvas-wrap">
-            <canvas id="wave" aria-label="Native input and output voltage waveform"></canvas>
+            <canvas id="wave" aria-label="Input and output voltage over time"></canvas>
           </div>
           <div class="current-wrap">
-            <canvas id="current" aria-label="Native supply current waveform"></canvas>
+            <canvas id="current" aria-label="Supply current over time"></canvas>
           </div>
           <div class="cursor-row">
-            <label for="cursor">Inspect time</label
+            <label for="cursor">Read a moment</label
             ><input id="cursor" type="range" min="0" max="1000" value="360" /><output
               id="cursor-readout"
-              >No verified point selected</output
+              >Nothing to read yet</output
             >
           </div>
         </section>
         <section id="surface-view" hidden>
           <div class="surface-head">
-            <h2>Delay over load and slew</h2>
+            <h2>Every push and every load</h2>
             <label
-              >Output edge<select id="edge">
-                <option value="delay_fall_ps">Falling</option>
-                <option value="delay_rise_ps">Rising</option>
+              >Output<select id="edge">
+                <option value="delay_fall_ps">Turning off</option>
+                <option value="delay_rise_ps">Turning on</option>
               </select></label
             >
-            <p>Each cell is an actual native run. Select one to inspect its waveform.</p>
+            <p>Pushed slowly or loaded heavily, a switch takes longer. Click a time to see its voltages.</p>
           </div>
           <p class="surface-scale" id="surface-scale"></p>
-          <div id="surface" role="table" aria-label="Nine-point timing surface"></div>
+          <div id="surface" role="table" aria-label="Nine times"></div>
         </section>
         <div class="readouts">
           <div>
-            <span id="delay-label">Propagation delay</span><strong id="delay">—</strong
-            ><small>50% input → 50% output</small>
+            <span id="delay-label">Delay</span><strong id="delay">—</strong
+            ><small>from input halfway to output halfway</small>
           </div>
           <div>
-            <span id="transition-label">Output transition</span><strong id="transition">—</strong
-            ><small>10–90% / 90–10%</small>
+            <span id="transition-label">Swing</span><strong id="transition">—</strong
+            ><small>from 10% to 90% of the way</small>
           </div>
           <div>
-            <span>Net supply energy</span><strong id="energy">—</strong
-            ><small>integrated over recorded window</small>
+            <span>Energy</span><strong id="energy">—</strong
+            ><small>used in this window</small>
           </div>
           <div class="gate-readout">
-            <span>Qualification</span><strong id="gate">—</strong
-            ><small id="resolution">Native sample interval</small>
+            <span>Check</span><strong id="gate">—</strong
+            ><small id="resolution">Time step</small>
           </div>
         </div>
         <p id="failure" class="failure" hidden></p>
       </section>
       <footer>
-        <span id="point-meta">Modeled transistor-level responses</span>
+        <span id="point-meta">Simulated, not measured</span>
         <div class="exports">
-          <a id="export-csv" aria-disabled="true">Waveform CSV</a
-          ><a id="export-raw" aria-disabled="true">Native raw</a
-          ><a id="export-lib" aria-disabled="true">Liberty tables</a
-          ><a id="export-report" aria-disabled="true">Report JSON</a>
+          <a id="export-csv" aria-disabled="true">Voltages (CSV)</a
+          ><a id="export-raw" aria-disabled="true">Raw file</a
+          ><a id="export-lib" aria-disabled="true">Timing table (.lib)</a
+          ><a id="export-report" aria-disabled="true">Report (JSON)</a>
         </div>
       </footer>
     </main>
     <dialog id="configuration">
       <form id="run-form">
         <div class="dialog-heading">
-          <h2>Characterize</h2>
+          <h2>New run</h2>
           <button type="button" id="configure-close" aria-label="Close configuration">Close</button>
         </div>
         <p class="selected-condition" id="selected-condition"></p>
         <label
-          >Experiment<select id="scope">
-            <option value="point">Selected point</option>
-            <option value="grid">All 81 load / slew / corner points</option>
+          >What to run<select id="scope">
+            <option value="point">Just this one</option>
+            <option value="grid">All 81 combinations</option>
           </select></label
         ><label
-          >Resolution / failure drill<select id="profile">
-            <option value="standard">Standard maximum timestep</option>
-            <option value="refined">Half maximum timestep</option>
-            <option value="short-window">Short window · expected rejection</option>
+          >How to run it<select id="profile">
+            <option value="standard">Normal</option>
+            <option value="refined">Twice as fine</option>
+            <option value="short-window">Stop too early, to see it refused</option>
           </select></label
         >
         <p class="notice">
-          One local ngspice process runs at a time. Conditions are authored model inputs; no
-          measured silicon is used.
+          Runs ngspice on your computer, one at a time.
         </p>
         <div class="dialog-actions">
-          <button type="submit" class="primary" id="submit">Run characterization</button
-          ><button type="button" id="cancel" disabled>Cancel active run</button>
+          <button type="submit" class="primary" id="submit">Run</button
+          ><button type="button" id="cancel" disabled>Cancel</button>
         </div>
         <p id="job-feedback" role="status"></p>
       </form>
     </dialog>
     <dialog id="history">
       <div class="dialog-heading">
-        <h2>Runs</h2>
+        <h2>Saved runs</h2>
         <button id="history-close">Close</button>
       </div>
       <div id="runs"></div>
     </dialog>
     <dialog id="source">
       <div class="dialog-heading">
-        <h2>Source & method</h2>
+        <h2>The models</h2>
         <button id="source-close">Close</button>
       </div>
       <dl id="source-details"></dl>
-      <h3>Original cell netlist</h3>
+      <h3>The switch, as its maker wrote it</h3>
       <pre id="netlist"></pre>
       <p class="notice">
-        Pinned Apache-2.0 SKY130 publisher files. A complete dependency subset for these two cells,
-        with deterministic ff / tt / ss model parameters. No extracted routing, layout validation,
-        Monte Carlo mismatch or timing signoff.
+        These are the published SkyWater 130 nm files, Apache-2.0, for these two switches only. No wiring, layout or chip-to-chip variation.
       </p>
     </dialog>
     <script type="module" src="/assets/app.js"></script>

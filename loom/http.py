@@ -30,6 +30,12 @@ def strict_json(raw):
     )
 
 
+# The relay race is one file with its fonts, data and code inside. It loads nothing.
+ONE_FILE = (
+    "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+    "font-src data:; frame-ancestors 'none'; base-uri 'none'"
+)
+
 class Server(ThreadingHTTPServer):
     daemon_threads = True
 
@@ -83,7 +89,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+            ONE_FILE
+            if getattr(self, "whole_page", False)
+            else "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
         )
         if filename:
             self.send_header(
@@ -153,18 +161,20 @@ class Handler(BaseHTTPRequestHandler):
             "/": ("web/index.html", "text/html; charset=utf-8"),
             "/assets/app.js": ("web/app.js", "text/javascript"),
             "/assets/style.css": ("web/style.css", "text/css"),
+            "/relay/": ("relay/index.html", "text/html; charset=utf-8"),
             "/legacy": ("index.html", "text/html; charset=utf-8"),
             "/app.js": ("app.js", "text/javascript"),
             "/style.css": ("style.css", "text/css"),
             "/core.js": ("core.js", "text/javascript"),
         }
-        for font in (ROOT / "web/fonts").glob("*.ttf"):
+        for font in (ROOT / "web/fonts").glob("*.woff2"):
             assets["/fonts/" + font.name] = (
                 font.relative_to(ROOT).as_posix(),
-                "font/ttf",
+                "font/woff2",
             )
         if path in assets:
             filename, kind = assets[path]
+            self.whole_page = path == "/relay/"
             return self.send((ROOT / filename).read_bytes(), kind)
         if path == "/api/source":
             return self.send(

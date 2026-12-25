@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four switches, one relay race</title>
+<style>
+@font-face{font-family:Graduate;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Instrument;font-weight:400 700;src:url(data:font/woff2;base64,@@TEXT@@)}
+:root{--track:#cf4630;--deep:#9c2c1b;--grass:#4b9b3c;--ink:#1c1a33;--sun:#ffd23f;--sky:#62cdf7;--soft:#fbe3dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--track);color:var(--ink);font:17px/1.5 Instrument,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Graduate,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,62px)}
+h2{font-size:clamp(26px,3vw,38px)}
+p{max-width:62ch}
+header{color:#fff;padding:34px 0 8px}
+header p{font-size:19px;margin:12px 0 0;max-width:70ch}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start;padding:14px 0 26px}
+.field{background:var(--grass);border-radius:240px;overflow:hidden;line-height:0}
+canvas{width:100%;display:block}
+.side{color:#fff}
+.side h2{font-size:22px;margin:0 0 10px}
+.days{display:grid;gap:8px}
+button{font:600 16px/1.25 Instrument,sans-serif;cursor:pointer;border-radius:6px;color:inherit}
+button:focus-visible,summary:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.days button{background:none;border:2px solid #fff;padding:10px 14px;text-align:left}
+.days small{display:block;font-weight:400;font-size:15px}
+.days [aria-pressed=true]{background:#fff;color:var(--ink)}
+.go{display:flex;gap:10px;margin-top:18px}
+.go button{border:0;background:var(--sun);color:var(--ink);padding:13px 22px;font-size:18px}
+.go .skip{background:none;border:2px solid #fff;color:#fff}
+.bibs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-bottom:34px}
+.bib{background:#fff;position:relative;padding:20px 18px 18px;text-align:center}
+.bib::before,.bib::after{content:"";position:absolute;left:8px;right:8px;height:6px;background:radial-gradient(circle at 3px 3px,var(--track) 3px,transparent 3.5px) left/6px 6px no-repeat,radial-gradient(circle at 3px 3px,var(--track) 3px,transparent 3.5px) right/6px 6px no-repeat}
+.bib::before{top:8px}.bib::after{bottom:8px}
+.bib b{font:400 54px/1 Graduate,serif;display:block}
+.bib span{display:block;font-size:15px;margin:4px 0 10px}
+.bib div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.bib button{border:2px solid var(--ink);background:#fff;padding:7px 2px;font-size:15px}
+.bib [aria-pressed=true]{background:var(--ink);color:#fff}
+.board{background:var(--ink);color:#fff;padding:44px 0}
+.board .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:50px}
+.row{margin:18px 0 0}
+.row div{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.row i{display:block;height:24px;margin-top:5px}
+.row em{font-style:normal;font-weight:400}
+.verdict{font-size:clamp(20px,1.9vw,25px);line-height:1.45;margin:0}
+.paper{background:#fff;padding:52px 0}
+.paper .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:46px;align-items:center}
+.chart{overflow:visible;width:100%;height:auto;display:block}
+.chart text{font:600 15px Instrument,sans-serif;fill:var(--ink)}
+.all{background:var(--soft);padding:52px 0}
+.last{padding:52px 0;color:#fff}
+.last .wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+summary{font-weight:700;cursor:pointer;font-size:19px}
+li{margin:8px 0}ul{padding-left:20px}
+.scroll{min-width:0}
+@media(max-width:900px){
+.scroll{overflow-x:auto;padding:6px 0}
+.chart{min-width:600px}.wide{min-width:920px}
+.row div{flex-direction:column;gap:0}
+.wrap{padding:0 18px}
+.meet,.board .wrap,.paper .wrap,.last .wrap{grid-template-columns:minmax(0,1fr);gap:26px}
+.bibs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bib{padding:18px 10px 16px}
+.bib button{font-size:14px;padding:9px 0}
+.bib div{gap:3px}
+.field{border-radius:120px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Four switches, one relay race</h1>
+<p>Inside a chip, one switch flips the next, which flips the next. Each has a wire to fill with charge before it can pass the baton. How long does the whole team take?</p>
+</div></header>
+<div class="wrap">
+<div class="meet">
+<div class="field"><canvas id="track" width="1720" height="970" role="img" aria-label="Three relay teams running one lap"></canvas></div>
+<div class="side">
+<h2>What kind of day is it?</h2>
+<div class="days" id="days"></div>
+<div class="go"><button id="run">Race</button><button id="skip" class="skip">Skip to the end</button></div>
+</div>
+</div>
+<div class="bibs" id="bibs"></div>
+</div>
+<section class="board"><div class="wrap">
+<div id="rows"></div>
+<div><p class="verdict" id="verdict"></p></div>
+</div></section>
+<section class="paper"><div class="wrap">
+<div class="scroll"><svg class="chart" id="waves" viewBox="0 0 700 400" role="img"></svg></div>
+<div><h2>The handoff is never clean</h2>
+<p>These are the four batons on their way up or down, as voltage over time. The next runner only gets going once the line is about halfway.</p>
+<p>Put a long wire on a runner and their line turns into a lazy slope. The runner after them starts slowly, even with a short wire of their own.</p></div>
+</div></section>
+<section class="all"><div class="wrap">
+<h2>All 243 races</h2>
+<p id="every"></p>
+<div class="scroll"><svg class="chart wide" id="misses" viewBox="0 0 1180 330" role="img"></svg></div>
+</div></section>
+<section class="last"><div class="wrap">
+<div><h2>Why not just race them?</h2>
+<p>These four switches take about a fifth of a second to simulate. A phone chip has billions, and every path through them has to beat the same clock.</p>
+<p>So each kind of switch is timed once on its own, with quick and slow handoffs and light and heavy loads. After that, any team is a few lookups in a table.</p></div>
+<details open><summary>Good to know</summary><ul>
+<li>The races are simulations, run in ngspice with the published models for SkyWater’s 130 nm process. Nobody measured a chip.</li>
+<li>A picosecond is a trillionth of a second. Light goes 0.3 mm in one.</li>
+<li>Runners 1 and 3 are inverters. Runners 2 and 4 are NAND gates with one input held on.</li>
+<li>Short, medium and long wires are 1, 8 and 27 femtofarads. Real wires also resist the current, which would slow things down more.</li>
+<li>Only one direction is raced: the first input goes from off to on.</li>
+</ul></details>
+</div></section>
+<script type="application/json" id="book">@@DATA@@</script>
+<script type="module">
+@@CODE@@
+</script>
+</body>
+</html>

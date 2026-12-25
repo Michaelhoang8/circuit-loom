@@ -4,7 +4,7 @@
     {
       "id": "baseline",
       "directory": "studies/grid",
-      "label": "81-point SKY130 characterization",
+      "label": "All 81 combinations",
       "sha256": "eb63831bd402ce38db2b5c030b55f3912759bd5657e6fcc9ccd3b3fc0417b34c",
       "status": "completed",
       "created": "2026-11-30T03:18:34.253580+00:00"
@@ -12,7 +12,7 @@
     {
       "id": "short-window",
       "directory": "studies/qualification/short-window",
-      "label": "Short window - expected rejection",
+      "label": "Stopped too early, so refused",
       "sha256": "a6d33164e9c4ea85c221252e4d852aa87b418a984ff90133ccf17487d4e9cacd",
       "status": "review",
       "created": "2026-11-30T03:19:28.563385+00:00"
@@ -20,7 +20,7 @@
     {
       "id": "refined-nand",
       "directory": "studies/qualification/nand-a-ff",
-      "label": "Half timestep - NAND A / FF / 80 ps / 10 fF",
+      "label": "Twice as fine: NAND, cold",
       "sha256": "9ca3f3e7c74d38d67ddfbeb395f6718c5bcb5323de1f37d3071592ad9b89792d",
       "status": "completed",
       "created": "2026-11-30T03:19:23.083136+00:00"
@@ -28,7 +28,7 @@
     {
       "id": "recovery",
       "directory": "studies/qualification/recovery",
-      "label": "Recovery - inverter / TT / 80 ps / 10 fF",
+      "label": "Run again properly: inverter",
       "sha256": "f58a9c84c56b8532067bbb56cb238cac8236fad40d8126d6264d82dc5dc35f40",
       "status": "completed",
       "created": "2026-11-30T03:19:29.471193+00:00"

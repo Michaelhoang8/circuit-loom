@@ -80,7 +80,7 @@ def main():
                     observe_response,
                 )
                 page.goto(base)
-                expect(page.locator("#gate")).to_have_text("Accepted", timeout=15000)
+                expect(page.locator("#gate")).to_have_text("Passed", timeout=15000)
                 expect(page.locator("#export-csv")).to_have_attribute(
                     "aria-disabled", "false"
                 )
@@ -88,10 +88,10 @@ def main():
                 checks.append(
                     "retained native waveform and frame-specific exports ready"
                 )
-                page.get_by_role("button", name="Output rise", exact=True).click()
+                page.get_by_role("button", name="Turning on", exact=True).click()
                 expect(page.locator("#delay")).not_to_have_text("—")
                 page.screenshot(path=str(output / "waveforms.png"))
-                page.get_by_role("button", name="Timing surface", exact=True).click()
+                page.get_by_role("button", name="All nine times", exact=True).click()
                 expect(page.locator(".surface-cell:not([disabled])")).to_have_count(9)
                 expect(page.locator("#edge")).to_have_value("delay_rise_ps")
                 selected_delay = float(
@@ -107,7 +107,7 @@ def main():
                     )
                 )
                 expect(page.locator("#delay")).to_have_text(f"{selected_delay:.2f} ps")
-                expect(page.locator("#delay-label")).to_contain_text("falling output")
+                expect(page.locator("#delay-label")).to_contain_text("turning off")
                 checks.append("waveform and surface share one explicit output edge")
                 values = page.locator(".surface-cell").evaluate_all(
                     "nodes => nodes.map(n => ({value:Number(n.dataset.delayPs), fraction:Number(n.dataset.scaleFraction)}))"
@@ -127,11 +127,11 @@ def main():
                 page.screenshot(path=str(output / "timing-surface.png"))
                 page.locator(".surface-cell").last.click()
                 expect(page.locator("#wave-view")).to_be_visible()
-                expect(page.locator("#gate")).to_have_text("Accepted")
+                expect(page.locator("#gate")).to_have_text("Passed")
                 page.locator("#configure-open").click()
                 page.locator("#profile").select_option("short-window")
                 page.locator("#submit").click()
-                expect(page.locator("#gate")).to_have_text("Withheld", timeout=60000)
+                expect(page.locator("#gate")).to_have_text("Refused", timeout=60000)
                 expect(page.locator("#failure")).to_contain_text("crossing")
                 expect(page.locator("#export-lib")).to_have_attribute(
                     "aria-disabled", "true"
@@ -143,7 +143,7 @@ def main():
                 page.locator("#configure-open").click()
                 page.locator("#profile").select_option("standard")
                 page.locator("#submit").click()
-                expect(page.locator("#gate")).to_have_text("Accepted", timeout=60000)
+                expect(page.locator("#gate")).to_have_text("Passed", timeout=60000)
                 expect(page.locator("#export-csv")).to_have_attribute(
                     "aria-disabled", "false", timeout=15000
                 )
@@ -207,7 +207,7 @@ def main():
                 page.screenshot(path=str(output / "cancelled.png"))
                 page.set_viewport_size({"width": 390, "height": 844})
                 page.reload()
-                expect(page.locator("#gate")).to_have_text("Accepted", timeout=15000)
+                expect(page.locator("#gate")).to_have_text("Passed", timeout=15000)
                 dimensions = page.evaluate(
                     "() => ({client:document.documentElement.clientWidth, scroll:document.documentElement.scrollWidth, font:getComputedStyle(document.body).fontFamily, schematic:document.getElementById('schematic').getBoundingClientRect().width})"
                 )
@@ -215,17 +215,28 @@ def main():
                     dimensions["scroll"] <= dimensions["client"]
                     and dimensions["schematic"] >= 270
                 )
-                assert "Saira" in dimensions["font"]
+                assert "Instrument" in dimensions["font"]
                 checks.append(
                     "390px layout has no page overflow and a full-width pin schematic"
                 )
                 page.screenshot(path=str(output / "mobile.png"), full_page=True)
                 page.goto(base + "/legacy")
-                expect(page.locator("h1")).to_contain_text("Circuit")
-                assert "Saira" in page.evaluate(
+                expect(page.locator("h1")).to_contain_text("Logic")
+                assert "Instrument" in page.evaluate(
                     "() => getComputedStyle(document.body).fontFamily"
                 )
                 checks.append("preserved logic bench loads with bundled typography")
+                page.goto(base + "/relay/")
+                page.get_by_role("button", name="Hot, with weak power").click()
+                for runner in range(1, 5):
+                    page.get_by_role(
+                        "button", name=f"Runner {runner}: long wire"
+                    ).click()
+                page.get_by_role("button", name="Skip to the end").click()
+                expect(page.locator("#rows")).to_contain_text("1,548 ps")
+                expect(page.locator("#rows")).to_contain_text("34% too early")
+                page.screenshot(path=str(output / "relay.png"))
+                checks.append("the relay race shows the slowest recorded team")
                 cancel_url = base + f"/api/runs/{cancellation_id}/cancel"
                 handled_conflicts = [
                     row

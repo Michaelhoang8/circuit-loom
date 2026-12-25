@@ -241,9 +241,16 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(self.request("/../loom/store.py")[0], 404)
         code, headers, raw = self.request("/")
         self.assertEqual(code, 200)
-        self.assertIn(b"Characterize", raw)
+        self.assertIn(b"Switch timer", raw)
         self.assertNotIn("unsafe-eval", headers["Content-Security-Policy"])
         self.assertEqual(self.request("/legacy")[0], 200)
+        code, headers, raw = self.request("/relay/")
+        self.assertEqual(code, 200)
+        self.assertIn(b"Four switches, one relay race", raw)
+        self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
+        self.assertNotIn(
+            "unsafe-inline", self.request("/")[1]["Content-Security-Policy"]
+        )
 
     def test_malformed_mutations_have_no_admission(self):
         headers = {"Content-Type": "application/json", "X-Circuit-Request": "1"}

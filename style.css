@@ -1,23 +1,23 @@
 @font-face {
-  font-family: Saira;
-  src: url('/fonts/saira-variable.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: "Graduate";
+  src: url("/fonts/Graduate.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Fira Mono';
-  src: url('/fonts/firamono-FiraMono-Regular.ttf') format('truetype');
+  font-family: "Instrument";
+  src: url("/fonts/Instrument.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 :root {
   font:
-    13px/1.5 Saira,
+    15.6px/1.5 Instrument,
     sans-serif;
-  color: #eeeede;
-  background: #151714;
-  --line: #383d33;
-  --green: #ef9a62;
-  --muted: #b1b7a7;
+  color: #1c1a33;
+  background: #ffffff;
+  --line: #a9a3bd;
+  --green: #c23f2a;
+  --muted: #5d5975;
 }
 * {
   box-sizing: border-box;
@@ -38,16 +38,16 @@ textarea {
 button,
 select,
 .file {
-  background: #1b1e19;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 3px;
   padding: 8px 12px;
-  font-size: 12px;
+  font-size: 15px;
   cursor: pointer;
 }
 button:hover,
 .file:hover {
-  background: #302a21;
+  background: #fbeee9;
 }
 button:disabled {
   opacity: 0.4;
@@ -59,7 +59,7 @@ button:disabled {
   border-color: var(--green);
 }
 .primary:hover {
-  background: #f6af7f;
+  background: #c23f2a;
 }
 header {
   display: flex;
@@ -67,13 +67,13 @@ header {
   gap: 40px;
   padding: 0 24px;
   border-bottom: 1px solid var(--line);
-  background: #1b1e19;
+  background: #ffffff;
   min-height: 66px;
 }
 h1 {
-  font-size: 19px;
+  font-size: 18.5px;
   font-weight: 600;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
   margin: 0;
 }
 nav {
@@ -120,7 +120,7 @@ main {
   flex-wrap: wrap;
 }
 .toolbar h2 {
-  font-size: 15px;
+  font-size: 18px;
   margin: 0;
   font-weight: 500;
 }
@@ -129,7 +129,7 @@ main {
   align-items: center;
   gap: 10px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 15px;
 }
 .clock-tools {
   display: flex;
@@ -139,18 +139,18 @@ main {
 }
 .clock {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
   margin-right: 12px;
   color: var(--muted);
 }
 .clock b {
-  font-size: 17px;
-  color: #eeeede;
+  font-size: 18.5px;
+  color: #1c1a33;
   margin-left: 5px;
 }
 h3 {
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--muted);
   margin: 0;
@@ -161,7 +161,7 @@ h3 {
   justify-content: space-between;
   gap: 24px;
   padding: 15px 26px;
-  background: #1b1e19;
+  background: #ffffff;
   border-bottom: 1px solid var(--line);
 }
 .signal-group {
@@ -178,42 +178,42 @@ h3 {
 }
 #inputs button {
   font:
-    13px 'Fira Mono',
+    15.6px Instrument, sans-serif,
     monospace;
   min-width: 65px;
   border-radius: 20px;
   padding: 8px 13px;
 }
 #inputs [aria-pressed='true'] {
-  background: #433425;
-  border-color: #bd895b;
-  color: #ffd1a9;
+  background: #fbeee9;
+  border-color: #c23f2a;
+  color: #c23f2a;
 }
 .bit {
   display: flex;
   align-items: center;
   gap: 9px;
   font:
-    19px 'Fira Mono',
+    18.5px Instrument, sans-serif,
     monospace;
-  background: #22261f;
+  background: #ffffff;
   padding: 5px 12px;
   border-radius: 3px;
 }
 .bit small {
-  font-size: 11px;
+  font-size: 15px;
   color: var(--muted);
 }
 .bit.high {
-  background: #433425;
-  color: #ffd1a9;
+  background: #fbeee9;
+  color: #c23f2a;
 }
 .graph-scroll {
   overflow: auto;
   min-height: 380px;
   max-height: 60svh;
   display: flex;
-  background-image: radial-gradient(#353c30 0.7px, transparent 0.7px);
+  background-image: radial-gradient(#fbeee9 0.7px, transparent 0.7px);
   background-size: 18px 18px;
 }
 .graph-scroll svg {
@@ -223,13 +223,13 @@ h3 {
 }
 .graph-scroll text {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
-  fill: #eeeede;
+  fill: #1c1a33;
 }
 .graph-scroll .kind {
-  font-size: 9px;
-  fill: #b1b7a7;
+  font-size: 15px;
+  fill: #5d5975;
 }
 .node {
   cursor: pointer;
@@ -237,7 +237,7 @@ h3 {
 .node:hover rect,
 .node:focus rect,
 .node.selected rect {
-  stroke: #ef9a62;
+  stroke: #c23f2a;
   stroke-width: 2.5px;
 }
 .wire {
@@ -248,16 +248,16 @@ h3 {
   justify-content: space-between;
   gap: 16px;
   padding: 9px 24px;
-  font-size: 10px;
+  font-size: 15px;
   color: var(--muted);
   border-top: 1px solid var(--line);
 }
 .inspector {
   min-height: 48px;
-  background: #22261f;
+  background: #ffffff;
   padding: 14px 24px;
   font:
-    12px/1.7 'Fira Mono',
+    15px/1.7 Instrument, sans-serif,
     monospace;
   overflow-wrap: anywhere;
 }
@@ -272,21 +272,21 @@ h3 {
 }
 .wave-scroll {
   overflow: auto;
-  background: #1b1e19;
+  background: #ffffff;
   border: 1px solid var(--line);
 }
 .wave-scroll svg {
   display: block;
 }
 .wave-scroll text {
-  fill: #b1b7a7;
+  fill: #5d5975;
   font:
-    11px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
 }
 .hint,
 #status {
-  font-size: 11px;
+  font-size: 15px;
   line-height: 1.8;
   color: var(--muted);
 }
@@ -314,9 +314,9 @@ table {
   border-collapse: collapse;
   width: 100%;
   font:
-    13px 'Fira Mono',
+    15.6px Instrument, sans-serif,
     monospace;
-  background: #1b1e19;
+  background: #ffffff;
 }
 th,
 td {
@@ -327,7 +327,7 @@ td {
 th {
   font-weight: 400;
   color: var(--muted);
-  background: #22261f;
+  background: #ffffff;
   position: sticky;
   top: 0;
 }
@@ -336,10 +336,10 @@ textarea {
   min-height: 50svh;
   resize: vertical;
   padding: 20px;
-  background: #1b1e19;
+  background: #ffffff;
   border: 1px solid var(--line);
   font:
-    13px/1.7 'Fira Mono',
+    15.6px/1.7 Instrument, sans-serif,
     monospace;
   tab-size: 2;
 }
@@ -360,7 +360,7 @@ textarea {
   border: 0;
 }
 :focus-visible {
-  outline: 2px solid #ef9a62;
+  outline: 2px solid #c23f2a;
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
@@ -375,7 +375,7 @@ textarea {
     height: 42px;
   }
   header h1 {
-    font-size: 18px;
+    font-size: 18.5px;
   }
   .toolbar {
     padding: 14px 16px;
@@ -442,7 +442,7 @@ textarea {
 .wire.connected {
   stroke-width: 3;
   opacity: 1;
-  filter: drop-shadow(0 0 2px #ef9a6233);
+  filter: drop-shadow(0 0 2px #c23f2a33);
 }
 .wire.muted-wire {
   opacity: 0.2;
@@ -453,7 +453,7 @@ textarea {
 @keyframes signal-change {
   from {
     stroke-width: 4;
-    filter: drop-shadow(0 0 5px #ef9a6277);
+    filter: drop-shadow(0 0 5px #c23f2a77);
   }
   to {
     stroke-width: 1;
@@ -470,26 +470,26 @@ textarea {
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 button,
 select,
 input,
 textarea {
-  color: #eeeede;
+  color: #1c1a33;
 }
 button.primary {
-  color: #211a13;
+  color: #ffffff;
 }
 pre,
 code,
 textarea,
 .mono {
-  font-family: 'Fira Mono', monospace;
+  font-family: Instrument, sans-serif;
 }
 
 :root {
-  font-size: 16px;
+  font-size: 18.5px;
 }
 button,
 select,
@@ -498,9 +498,24 @@ select,
 h3,
 .hint,
 #status {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .graph-caption,
 .graph-scroll .kind {
-  font-size: 12px;
+  font-size: 15px;
 }
+
+header { background: #cf4630; color: #fff; border-bottom: 0; position: relative; }
+header a, header .brand span, header .primary { color: #fff; }
+header button { background: transparent; border: 2px solid #fff; color: #fff; }
+header button:hover, header button[aria-pressed='true'] { background: #fff; color: #1c1a33; border-color: #fff; }
+header .primary { background: #ffd23f; border-color: #ffd23f; color: #1c1a33; }
+header :focus-visible { outline-color: #ffd23f; }
+.brand, h1, h2 { font-family: Graduate, serif; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.brand { font-size: 32px; }
+.brand span { font: 500 16px Instrument, sans-serif; margin-top: 4px; }
+
+header h1 { color: #fff; }
+.file { color: #1c1a33; }
+header h1 a { text-decoration: none; }
+header button { border-radius: 3px; align-self: center; height: auto; padding: 8px 14px; }

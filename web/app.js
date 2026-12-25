@@ -19,11 +19,11 @@ const state = {
   cancellingTarget: null,
 };
 const colors = {
-  grid: '#353c30',
-  muted: '#aab49d',
-  input: '#8cc6c5',
-  output: '#ef9a62',
-  cursor: '#d8dfca',
+  grid: '#e3e0ea',
+  muted: '#5d5975',
+  input: '#1b7fb0',
+  output: '#cf4630',
+  cursor: '#1c1a33',
 };
 
 async function api(path, value) {
@@ -92,24 +92,24 @@ function schematic() {
   );
   // Authored pin symbols only; source/netlist strings are rendered as text below.
   $('schematic').innerHTML = nand
-    ? `<path d="M145 38H190C250 38 250 108 190 108H145Z"/><circle cx="247" cy="73" r="7"/><path d="M80 54H145M80 92H145M254 73H344"/><text x="55" y="59">A</text><text x="55" y="97">B</text><text x="354" y="78">Y</text><text class="secondary" x="140" y="23">${pin === 'A' ? 'B = VDD' : 'A = VDD'}</text><text class="secondary" x="150" y="133">4 transistors</text>`
-    : '<path d="M145 33L235 73L145 113Z"/><circle cx="244" cy="73" r="8"/><path d="M76 73H145M252 73H345"/><text x="53" y="78">A</text><text x="355" y="78">Y</text><text class="secondary" x="140" y="23">VDD / GND</text><text class="secondary" x="145" y="133">2 transistors</text>';
+    ? `<path d="M145 38H190C250 38 250 108 190 108H145Z"/><circle cx="247" cy="73" r="7"/><path d="M80 54H145M80 92H145M254 73H344"/><text x="55" y="59">A</text><text x="55" y="97">B</text><text x="354" y="78">Y</text><text class="secondary" x="140" y="23">${pin === 'A' ? 'B held on' : 'A held on'}</text><text class="secondary" x="150" y="133">4 transistors</text>`
+    : '<path d="M145 33L235 73L145 113Z"/><circle cx="244" cy="73" r="8"/><path d="M76 73H145M252 73H345"/><text x="53" y="78">A</text><text x="355" y="78">Y</text><text class="secondary" x="140" y="23"></text><text class="secondary" x="145" y="133">2 transistors</text>';
 }
 function sourcePanel() {
   const panel = $('source-details');
   panel.replaceChildren();
   const values = [
-    ['Publisher', 'SkyWater PDK Authors · Apache-2.0'],
-    ['Primitive source', state.source?.manifest.repositories.pr.commit],
-    ['Cell source', state.source?.manifest.repositories.hd.commit],
-    ['Source inventory SHA256', state.report?.source_sha256 || state.source?.sha256],
-    ['Method SHA256', state.report?.implementation.sha256],
-    ['Native provider SHA256', state.report?.provider.sha256],
+    ['Made by', 'SkyWater PDK Authors, Apache-2.0'],
+    ['Transistors', state.source?.manifest.repositories.pr.commit],
+    ['Switches', state.source?.manifest.repositories.hd.commit],
+    ['File list', state.report?.source_sha256 || state.source?.sha256],
+    ['Our code', state.report?.implementation.sha256],
+    ['Simulator', state.report?.provider.sha256],
     [
-      'Execution',
-      state.report ? `${state.report.host} / ${state.report.started_utc}` : 'No report selected',
+      'Run on',
+      state.report ? `${state.report.host} / ${state.report.started_utc}` : 'Nothing selected',
     ],
-    ['Conditions', 'Authored FF −40°C / 1.95V, TT 25°C / 1.80V, SS 100°C / 1.60V'],
+    ['Conditions', 'Cold −40°C at 1.95 V, ordinary 25°C at 1.80 V, hot 100°C at 1.60 V'],
   ];
   for (const [name, value] of values) {
     const dt = document.createElement('dt');
@@ -177,7 +177,7 @@ function plot(canvas, current = false) {
   const ymax = current ? Math.max(1, ...currents) * 1.1 : voltageMax;
   const x = (value) => margin.left + ((value - xmin) / (xmax - xmin)) * plotWidth;
   const y = (value) => margin.top + ((ymax - value) / (ymax - ymin)) * plotHeight;
-  ctx.font = '12px "Fira Mono"';
+  ctx.font = '600 13px Instrument';
   ctx.lineWidth = 1;
   ctx.strokeStyle = colors.grid;
   ctx.fillStyle = colors.muted;
@@ -204,7 +204,7 @@ function plot(canvas, current = false) {
     ctx.fillText(fmt(value * 1e9, 2), xx, height - 10);
   }
   ctx.textAlign = 'left';
-  ctx.fillText(current ? '−I(VDD) µA' : 'V', margin.left, 14);
+  ctx.fillText(current ? 'Supply, µA' : 'V', margin.left, 14);
   ctx.textAlign = 'right';
   ctx.fillText('ns', width - margin.right, 14);
   if (visible.length) {
@@ -267,13 +267,13 @@ function plot(canvas, current = false) {
   } else {
     ctx.fillStyle = colors.muted;
     ctx.textAlign = 'center';
-    ctx.fillText('No verified waveform selected', width / 2, height / 2);
+    ctx.fillText('Nothing to show yet', width / 2, height / 2);
   }
   canvas.setAttribute(
     'aria-label',
     state.point
-      ? `${current ? 'Supply current' : 'Voltage'} from native point ${state.point.id}, ${fmt(xmin * 1e9, 2)} to ${fmt(xmax * 1e9, 2)} ns`
-      : 'No verified waveform selected',
+      ? `${current ? 'Supply current' : 'Voltage'} for ${state.point.id}, ${fmt(xmin * 1e9, 2)} to ${fmt(xmax * 1e9, 2)} ns`
+      : 'Nothing to show yet',
   );
 }
 function draw() {
@@ -281,8 +281,8 @@ function draw() {
   plot($('current'), true);
   const row = nearestRow();
   $('cursor-readout').textContent = row
-    ? `${fmt(row[0] * 1e9, 4)} ns · Input ${fmt(row[1], 3)} V · Y ${fmt(row[2], 3)} V`
-    : 'No verified point selected';
+    ? `${fmt(row[0] * 1e9, 4)} ns, input ${fmt(row[1], 3)} V, output ${fmt(row[2], 3)} V`
+    : 'Nothing to read yet';
 }
 function surface() {
   const panel = $('surface');
@@ -298,9 +298,9 @@ function surface() {
   const low = Math.min(...values),
     high = Math.max(...values);
   $('surface-scale').textContent = values.length
-    ? `${fmt(low, 1)}–${fmt(high, 1)} ps · linear delay scale within selected arc / corner`
-    : 'No accepted delay values';
-  for (const text of ['ps / fF', '3 fF', '10 fF', '30 fF']) {
+    ? `${fmt(low, 1)}–${fmt(high, 1)} ps, from light to dark`
+    : 'No times yet';
+  for (const text of ['', '3 fF', '10 fF', '30 fF']) {
     const node = document.createElement('span');
     node.className = 'surface-label';
     node.textContent = text;
@@ -327,8 +327,8 @@ function surface() {
       button.textContent = fmt(value, 1);
       if (Number.isFinite(value) && point.accepted) {
         const fraction = high === low ? 0.5 : (value - low) / (high - low);
-        button.style.setProperty('--delay-lightness', `${19 + 47 * fraction}%`);
-        button.style.setProperty('--delay-text', fraction > 0.48 ? '#1c140e' : '#fff4e5');
+        button.style.setProperty('--delay-lightness', `${94 - 50 * fraction}%`);
+        button.style.setProperty('--delay-text', fraction > 0.55 ? '#ffffff' : '#1c1a33');
         button.dataset.delayPs = String(value);
         button.dataset.scaleFraction = String(fraction);
       }
@@ -337,7 +337,7 @@ function surface() {
       button.append(unit);
       button.setAttribute(
         'aria-label',
-        `${slew} ps input slew, ${load} fF output load, ${Number.isFinite(value) ? fmt(value, 2) + ' ps delay' : 'unavailable'}`,
+        `${slew} ps push, ${load} fF load, ${Number.isFinite(value) ? fmt(value, 2) + ' ps delay' : 'unavailable'}`,
       );
       button.onclick = () => {
         state.slew = slew;
@@ -355,9 +355,9 @@ function render() {
   const fullWindow = document.querySelector('[data-zoom="all"]');
   fullWindow.textContent = state.point
     ? state.point.requested_stop_s === 8e-9
-      ? '8 ns cycle'
-      : `${fmt(state.point.requested_stop_s * 1e9, 2)} ns window`
-    : 'Full window';
+      ? 'Whole 8 ns'
+      : `${fmt(state.point.requested_stop_s * 1e9, 2)} ns`
+    : 'Everything';
   $('edge').value = state.edge === 'rise' ? 'delay_rise_ps' : 'delay_fall_ps';
   document
     .querySelectorAll('[data-zoom]')
@@ -365,9 +365,9 @@ function render() {
       button.setAttribute('aria-pressed', String(button.dataset.zoom === state.zoom)),
     );
   $('delay-label').textContent =
-    `Propagation delay · ${state.edge === 'rise' ? 'rising' : 'falling'} output`;
+    `Delay, turning ${state.edge === 'rise' ? 'on' : 'off'}`;
   $('transition-label').textContent =
-    `Transition · ${state.edge === 'rise' ? 'rising' : 'falling'} output`;
+    `Swing, turning ${state.edge === 'rise' ? 'on' : 'off'}`;
   schematic();
   exports();
   sourcePanel();
@@ -382,15 +382,15 @@ function render() {
     ? `${fmt(metric[rising ? 'transition_rise_ps' : 'transition_fall_ps'])} ps`
     : '—';
   $('energy').textContent = metric ? `${fmt(metric.delivered_energy_fj)} fJ` : '—';
-  $('gate').textContent = point ? (point.accepted ? 'Accepted' : 'Withheld') : '—';
+  $('gate').textContent = point ? (point.accepted ? 'Passed' : 'Refused') : '—';
   $('resolution').textContent = point
-    ? `Maximum step ${fmt(point.maximum_step_s * 1e12, 3)} ps`
-    : 'Native sample interval';
+    ? `time step up to ${fmt(point.maximum_step_s * 1e12, 3)} ps`
+    : 'Time step';
   $('failure').hidden = !point || point.accepted;
-  $('failure').textContent = point?.failures.join(' · ') || '';
+  $('failure').textContent = point?.failures.join(' ') || '';
   $('point-meta').textContent = point
-    ? `${point.rows.toLocaleString()} native samples · display every ${point.display.stride} sample${point.display.stride === 1 ? '' : 's'} · modeled response`
-    : 'Modeled transistor-level responses';
+    ? `${point.rows.toLocaleString()} readings. Simulated, not measured.`
+    : 'Simulated, not measured';
   document
     .querySelectorAll('[data-corner]')
     .forEach((button) =>
@@ -410,14 +410,14 @@ async function choosePoint() {
       row.specification.load_ff === state.load,
   );
   if (!choice) {
-    if (state.report) message('No recorded point for these conditions');
+    if (state.report) message('This one has not been run. Start a new run.');
     return;
   }
   try {
     const point = await api(`/api/runs/${state.run}/point/${choice.id}`);
     if (serial !== state.serial) return;
     state.point = point;
-    message(point.accepted ? 'Native measurements reconciled' : 'Quality gate rejected');
+    message(point.accepted ? 'Checked two ways, and they agree' : 'Refused');
     render();
   } catch (error) {
     if (serial === state.serial) message(error.message);
@@ -431,7 +431,7 @@ async function chooseRun(ident) {
   const record = state.runs.find((row) => row.id === ident);
   $('run-name').textContent = record?.label || `Local ${ident.slice(0, 8)}`;
   if (record && !['completed', 'review'].includes(record.status)) {
-    message(`${record.status} · ${record.completed || 0}/${record.total || 1} points`);
+    message(`${record.status}, ${record.completed || 0} of ${record.total || 1}`);
     return;
   }
   try {
@@ -464,10 +464,10 @@ function runRows() {
     const strong = document.createElement('strong');
     strong.textContent = row.label || `Local ${row.id.slice(0, 8)}`;
     const small = document.createElement('small');
-    small.textContent = row.retained ? 'Retained native characterization' : row.created;
+    small.textContent = row.retained ? 'Came with the project' : row.created;
     name.append(strong, small);
     const status = document.createElement('span');
-    status.textContent = row.status + (row.total ? ` · ${row.completed}/${row.total}` : '');
+    status.textContent = row.status + (row.total ? `, ${row.completed} of ${row.total}` : '');
     button.append(name, status);
     button.onclick = () => {
       $('history').close();
@@ -488,8 +488,8 @@ async function refresh() {
     !active || !['queued', 'running'].includes(active.status) || state.cancellingTarget !== null;
   if (active) {
     $('job-feedback').textContent = ['completed', 'review'].includes(active.status)
-      ? `Terminal evidence verified: ${active.status}.`
-      : `${active.status} · ${active.completed}/${active.total} points${active.error ? ' · ' + active.error : ''}`;
+      ? `Done: ${active.status}.`
+      : `${active.status}, ${active.completed} of ${active.total}${active.error ? '. ' + active.error : ''}`;
     if (state.run === active.id && !state.report && ['completed', 'review'].includes(active.status))
       await chooseRun(active.id);
     else if (state.run === active.id && !state.report) message($('job-feedback').textContent);
@@ -548,7 +548,7 @@ for (const id of ['history', 'source']) {
 }
 $('configure-open').onclick = () => {
   $('selected-condition').textContent =
-    `${state.arc.toUpperCase()} / ${state.corner.toUpperCase()} / ${state.slew} ps / ${state.load} fF`;
+    `${$('arc').selectedOptions[0].text}, ${{ ff: 'cold', tt: 'ordinary', ss: 'hot' }[state.corner]}, ${state.slew} ps push, ${state.load} fF load`;
   $('configuration').showModal();
 };
 $('configure-close').onclick = () => $('configuration').close();

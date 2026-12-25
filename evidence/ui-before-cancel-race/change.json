@@ -1,9 +1,0 @@
-{
-  "prior_app_sha256_lf": "2bf8c51660f756046e23281b284403acb291ce310b3db9be6b346fab8aa5d28d",
-  "scope": "Exact client used for final extrema/mobile screenshots before hosted cancellation race correction. The earlier browser-session source chronology remains valid.",
-  "native_method_unchanged": "5813e2ff0e1ffbaac4d917d924588825cd64a4a1a10ce38715b382046734b465",
-  "corrected_app_sha256_lf": "2b5f8c824522b7d8f812e9450ff146470d8f54f4323424e83e00887052d11ed0",
-  "recorded_utc": "2026-11-30T04:18:18.470791+00:00",
-  "reason": "A queued run can be claimed after the UI observes revision 1. Actual client now pins the cancellation target, re-reads its state, and re-observes only a 409 conflict while that same run is still cancellable. Three attempts maximum; no retry of transport or other HTTP failures. Pending cancellation blocks duplicate clicks.",
-  "regressions": "Four added actual-function Node tests plus actual HTTP/SQLite interleaving in scripts/verify_cancel_race.py. No local browser execution for this follow-up."
-}

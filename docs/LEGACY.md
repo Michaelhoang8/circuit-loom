@@ -1,24 +1,20 @@
-> Preserved documentation and historical screenshot of the original digital logic bench. The current route is `/legacy`; its interface now uses the dark theme and bundled fonts.
-
-# Circuit Loom
+# Logic bench
 
 An interactive digital-logic bench with editable netlists, live signal values, simultaneous register sampling, undoable clock edges, truth tables, and waveform/CSV traces.
 
-![Selected full-adder connections](workbench.png)
-
 ## Run
 
-Python 3.10+; no dependencies or build step:
+Python 3.13; no dependencies or build step:
 
 ```sh
-python run.py
+python run.py --port 8923
 ```
 
-Open http://127.0.0.1:8000. Computation stays in the browser. The server exposes only the four static app assets on loopback, checks Host headers, and applies a restrictive content policy.
+Open http://127.0.0.1:8923/legacy. Computation stays in the browser. The server exposes only the four static app assets on loopback, checks Host headers, and applies a restrictive content policy.
 
 ## Workspace
 
-The Circuit view places live input switches and output bits above the dependency graph, with clock controls in the toolbar and the waveform below. Green wires carry a high signal; selecting a node highlights it and shows its connections. Truth table and Netlist have separate views. Input switches retain keyboard focus when toggled.
+The Circuit view places live input switches and output bits above the dependency graph, with clock controls in the toolbar and the waveform below. Red wires carry a high signal; selecting a node highlights it and shows its connections. Truth table and Netlist have separate views. Input switches retain keyboard focus when toggled.
 
 Selecting a node emphasizes its direct incoming and outgoing wires. Click the graph background or press Escape from a node to clear the emphasis. Nodes whose evaluated bit changed flash briefly after an input or clock update; this marks the completed state change rather than modeling propagation delay, and respects reduced-motion preferences.
 

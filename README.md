@@ -1,136 +1,57 @@
-# Circuit Loom
+# Four switches, one relay race
 
-A local standard-cell characterization workbench using **ngspice 47** and pinned **SKY130** transistor models. Inspect actual voltage/current samples, compare delay over slew and load, run a bounded experiment, and export raw waveforms or limited Liberty tables.
+Inside a chip, one switch flips the next, which flips the next. How long does the whole team take? Adding up their solo times says 21% too little on average. This shows where the rest goes, and how chip designers get it back.
 
-The original digital logic simulator remains at `/legacy`; its Boolean and simultaneous-register semantics are preserved.
+![Three relay teams lap a running track, then their finish times and every race on one chart](docs/images/relay.webp)
 
-[Actual browser recording](evidence/ci/46352509376/browser-workflow.mp4) · [Hosted workflow proof](evidence/ci/46352509376/actual-browser-workflow/workflow.json) · [Native and browser CI](https://github.com/Michaelhoang8/circuit-loom/actions/runs/46352509376)
+**Try it:** download [`relay/index.html`](relay/index.html) and open it. It’s one file and works offline.
 
-## What runs
+Give each runner a short, medium or long wire, pick a hot or cold day, and race. There are 243 races, and every one was run in a real circuit simulator with the published models for SkyWater’s chip process.
 
-- Two publisher cell netlists: `sky130_fd_sc_hd__inv_1` and `sky130_fd_sc_hd__nand2_1`. The NAND has separate A-to-Y and B-to-Y arcs with the other input high.
-- **81 native points:** three arcs × three authored process/voltage/temperature combinations × three 10–90% input slews × three lumped loads.
-- Four edge measurements per point, independently reconstructed from native samples and checked against ngspice `.measure`. Duration, maximum timestep, input slew and settled rails are publication gates.
-- Nine prescribed half-timestep comparisons; a deliberately short recording rejected despite native exit 0; a successful recovery.
-- Actual native timeout, cancellation, parent-pipe loss and hard worker-loss drills. A guardian owns and reaps ngspice. Cancelled/interrupted work cannot export a verified report.
-- Three Liberty timing libraries parsed with an external grammar parser; all **324** values are reconciled with the native reports.
+- **Plan 1** adds up what each runner does alone. It was early in 240 of 243 races, by up to 39%. Set the clock by it and the chip reads the answer before it’s ready.
+- **Plan 2** also counts how slowly each baton arrives. It was off by 1.4% on average, and 5% at worst.
 
-These are **modeled predictions**, not measured silicon. The PVT combinations change process, voltage and temperature together; they do not isolate one physical cause. No extracted interconnect, layout verification, input-pin capacitance characterization, Monte Carlo, complete library or signoff claim is made.
+## The switch timer
 
-## Retained local results
+Where do solo times come from? This is the bench that measures them. Pick a switch, how slowly it’s pushed and how much it has to fill, and see its voltages.
 
-All 81 grid points passed, covering **226,285 raw native samples**. The independent processing path differed by at most **9.1e-13 ps** for threshold metrics and **2.9e-14 fJ** for integrated energy. The largest prescribed half-step edge change was **0.270 ps**, below its **0.646 ps** bound. All **19** corrupted-artifact/Liberty cases were rejected. Five real native lifecycle drills verified stop/reap behavior.
+![The switch timer: a switch, its settings, and its voltage over time](docs/images/timer.webp)
 
-These are measurements of this bounded model experiment and its verification, not accuracy estimates against silicon. [Full measured results](evidence/measured-results.json) retain ranges and limits.
+It comes with 81 finished runs. You only need Python 3.13:
 
-## Run
-
-Python 3.13 serves the committed studies without extra packages:
-
-```powershell
+```sh
 python run.py --port 8923
 ```
 
-Open `http://127.0.0.1:8923`. Choose an arc/corner/slew/load, inspect edge waveforms or the timing surface, and export the selected evidence. The surface maps delay linearly within the selected arc/corner, displays its range and retains numerical labels. The cursor reads a displayed native sample; metrics use the full waveform.
+Open http://127.0.0.1:8923. To run your own, get the simulator first with `python scripts/bootstrap.py`, which downloads ngspice 47 and checks it. Linux also needs a C compiler, make, bison and flex.
 
-To launch new native runs:
+- **Every time is measured twice,** by the simulator and by separate code that reads the voltages.
+- **Bad runs are refused.** Stop one too early and you get a reason, not a number.
+- **Cancel means cancel.** A stopped run can never export a result.
+- **Timing tables export as Liberty files,** the format chip design tools use. A separate reader checks all 324 values.
 
-```powershell
-python scripts/bootstrap.py
-python run.py --port 8923
-```
+There’s also a small [logic bench](docs/LEGACY.md) at `/legacy`, where you can wire up adders and counters.
 
-Windows needs 7-Zip on PATH or in its standard folder. Linux needs a C toolchain, make, bison and flex. Bootstrap verifies the official archive and installs locally under `.runtime/ngspice`, using two build jobs. No global simulator installation or arbitrary user SPICE commands are used.
+<details>
+<summary><b>Good to know</b></summary>
 
-## Verify or reproduce
+- These are simulations. Nobody measured a chip.
+- The switches are one inverter and one NAND gate. A real library has hundreds of cells.
+- Wires only store charge here. Real ones also resist the current, which slows things down more.
+- The relay races one direction only: the first input goes from off to on.
+- The races used ngspice 42 and the bench uses 47. Their solo times agree within about 1%.
+- More: [how it’s built](docs/ARCHITECTURE.md), [how to run it](docs/RUNBOOK.md), [where the models come from](docs/PROVENANCE.md), [what the checks cover](docs/CI.md).
 
-```powershell
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements-dev.txt
-.venv/Scripts/python -m unittest discover -s tests -v
+</details>
+
+## Checking it
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests
 node --test
-.venv/Scripts/python scripts/verify_reference.py --run studies/grid --output runtime/recheck.json
-.venv/Scripts/python scripts/verify_liberty.py --run studies/grid --output runtime/liberty.json
-.venv/Scripts/python scripts/verify_mutations.py --run studies/grid --output runtime/mutations.json
 ```
 
-On Linux use `.venv/bin/python`. Fresh native qualification requires a new output directory:
+The headline numbers are worked out twice, once by the page and once by a Python test that does its lookups another way. `python -m relay.record` runs all the races again if you have ngspice.
 
-```powershell
-python scripts/qualify.py --output runtime/new-grid
-python scripts/qualify_extended.py --grid runtime/new-grid --output runtime/new-extended
-python scripts/verify_reference.py --run runtime/new-grid --output runtime/new-grid-oracle.json
-python scripts/verify_lifecycle.py --output runtime/new-lifecycle
-```
-
-The NumPy oracle imports no application helpers. It parses the saved ASCII vectors, verifies publisher/admission/artifact bindings, reconstructs crossings, integrates signed supply energy and checks displayed samples. Both processing paths use the same SPICE solution; this is not a second transistor simulator.
-
-## Inspect the evidence
-
-- [Native grid and waveforms](studies/grid/) and [refinement/failure cases](studies/qualification/).
-- [Independent reconciliation](evidence/grid-oracle.json), [Liberty checks](evidence/liberty-verification.json), [corruption checks](evidence/mutation-verification.json), [actual lifecycle drills](evidence/lifecycle/qualification.json).
-- [Architecture and measurement contract](docs/ARCHITECTURE.md), [runbook](docs/RUNBOOK.md), [provenance](docs/PROVENANCE.md), [original logic bench](docs/LEGACY.md), [hosted workflow scope](docs/CI.md).
-
-## Actual running app
-
-Fourteen captures come from the running local workbench. The [browser session](evidence/browser-session.json) records each UI version, actual submissions and narrow-layout checks. Earlier captures are retained with their original source versions; later ones show the shared-edge, cursor-label and voltage-axis corrections. [Downloaded artifacts](evidence/browser/) are reconciled against native files and the saved SQLite audit in the [independent browser-export report](evidence/browser-export-verification.json).
-
-![Native voltage/current waveform and cell schematic.](docs/screenshots/overview.jpg)
-
-Native voltage/current waveform and cell schematic.
-
-![Rising output edge from the retained inverter study.](docs/screenshots/rising-edge.jpg)
-
-Rising output edge from the retained inverter study.
-
-![Threshold measurements and native sample cursor.](docs/screenshots/waveform-metrics.jpg)
-
-Threshold measurements and native sample cursor.
-
-![Rising delay surface; selected 103.86 ps agrees with the shared rising readout.](docs/screenshots/timing-surface.jpg)
-
-Rising delay surface; selected 103.86 ps agrees with the shared rising readout.
-
-![Pinned model, implementation and native provider identities.](docs/screenshots/source.jpg)
-
-Pinned model, implementation and native provider identities.
-
-![Bounded arc, corner, load, slew and profile configuration.](docs/screenshots/configure.jpg)
-
-Bounded arc, corner, load, slew and profile configuration.
-
-![Actual UI-created NAND-B / SS / 200 ps / 30 fF short recording: 221 samples, 1.05 ns, inference withheld and Liberty unavailable.](docs/screenshots/short-window.jpg)
-
-Actual UI-created NAND-B / SS / 200 ps / 30 fF short recording: 221 samples, 1.05 ns, inference withheld and Liberty unavailable.
-
-![Actual UI-created recovery at the same conditions: 1,620 samples, 391.07 ps falling delay, 604.82 ps transition and 82.55 fJ signed full-window energy.](docs/screenshots/browser-run.jpg)
-
-Actual UI-created recovery at the same conditions: 1,620 samples, 391.07 ps falling delay, 604.82 ps transition and 82.55 fJ signed full-window energy.
-
-![Actual UI grid cancelled after 33 of 81 reconciled points; no report export links.](docs/screenshots/cancellation.jpg)
-
-Actual UI grid cancelled after 33 of 81 reconciled points; no report export links.
-
-![Retained NAND-A / SS / 20 ps / 3 fF full 8 ns waveform with modeled undershoot and overshoot visible.](docs/screenshots/voltage-excursions.jpg)
-
-Retained NAND-A / SS / 20 ps / 3 fF full 8 ns waveform with modeled undershoot and overshoot visible.
-
-![390 px viewport: NAND-A / TT / 80 ps / 10 fF controls and legible stacked schematic.](docs/screenshots/mobile.jpg)
-
-390 px viewport: NAND-A / TT / 80 ps / 10 fF controls and legible stacked schematic.
-
-![Same narrow workflow with voltage and supply-current waveforms.](docs/screenshots/mobile-waveform.jpg)
-
-Same narrow workflow with voltage and supply-current waveforms.
-
-![Preserved digital logic workbench in its dark theme.](docs/screenshots/legacy.jpg)
-
-Preserved digital logic workbench in its dark theme.
-
-![Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.](docs/screenshots/legacy-trace.jpg)
-
-Three actual clock edges after data inputs 1, 0, 0; final q0=0, q1=0, q2=1.
-
-## License
-
-Original code is MIT. SKY130 is Apache-2.0; fonts are SIL OFL; ngspice has the component licences in its original COPYING. Optional test-only `liberty-parser` is GPL-3.0-or-later. See [provenance](docs/PROVENANCE.md).
+Code: [MIT](LICENSE). SkyWater’s models are [Apache-2.0](docs/PROVENANCE.md). Fonts: Graduate and Instrument Sans, under the SIL Open Font License.

@@ -25,8 +25,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install -r requirements-dev.txt
-      - run: python -m ruff check loom scripts tests/test_analysis.py tests/test_workbench.py
+      - run: python -m ruff check loom relay scripts tests/test_relay.py tests/test_analysis.py tests/test_workbench.py
       - run: node --check web/app.js
+      - run: node --test relay/time.test.js
       - run: node --test
       - run: npm run check
       - run: python -m unittest discover -s tests -v

@@ -1,27 +1,27 @@
 @font-face {
-  font-family: Saira;
-  src: url('/fonts/saira-variable.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: "Graduate";
+  src: url("/fonts/Graduate.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: 'Fira Mono';
-  src: url('/fonts/firamono-FiraMono-Regular.ttf') format('truetype');
+  font-family: "Instrument";
+  src: url("/fonts/Instrument.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 :root {
-  color-scheme: dark;
-  --bg: #151714;
-  --panel: #1b1e19;
-  --line: #383d33;
-  --text: #eeeede;
-  --muted: #b1b7a7;
-  --orange: #ef9a62;
-  --cyan: #8cc6c5;
-  --green: #bad299;
-  --red: #f6a18c;
-  font-family: Saira, sans-serif;
-  font-size: 16px;
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --line: #a9a3bd;
+  --text: #1c1a33;
+  --muted: #5d5975;
+  --orange: #c23f2a;
+  --cyan: #1b7fb0;
+  --green: #2f7a22;
+  --red: #b3261e;
+  font-family: Instrument, sans-serif;
+  font-size: 18.5px;
   background: var(--bg);
   color: var(--text);
 }
@@ -40,7 +40,7 @@ a {
 button,
 select {
   color: inherit;
-  background: #22261f;
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 3px;
 }
@@ -63,12 +63,12 @@ input:focus-visible {
 button[aria-pressed='true'] {
   color: var(--orange);
   border-color: var(--orange);
-  background: #30261f;
+  background: #fbeee9;
 }
 .primary {
   background: var(--orange);
   border-color: var(--orange);
-  color: #211a13;
+  color: #ffffff;
   font-weight: 650;
 }
 button:disabled {
@@ -83,7 +83,7 @@ a:hover {
   text-decoration: underline;
 }
 a[aria-disabled='true'] {
-  color: #737c6a;
+  color: #cbc6d8;
   pointer-events: none;
   cursor: default;
 }
@@ -102,21 +102,21 @@ header {
 .brand {
   font-size: 27px;
   font-weight: 650;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1.1;
 }
 .brand span {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 450;
-  letter-spacing: 2px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-top: 8px;
 }
 .provider {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
   color: var(--orange);
   line-height: 1.7;
@@ -130,7 +130,7 @@ nav {
   align-items: center;
   gap: 10px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 nav a {
   padding: 8px;
@@ -146,7 +146,7 @@ main {
   justify-content: space-between;
   gap: 15px;
   margin-bottom: 16px;
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 #run-status {
@@ -169,14 +169,14 @@ main {
   gap: 9px;
 }
 .cell-choice label {
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1.4px;
+  font-size: 15px;
+  letter-spacing: 0;
 }
 #cell-name {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
   color: var(--muted);
   overflow-wrap: anywhere;
@@ -191,12 +191,12 @@ main {
 #schematic text {
   fill: var(--text);
   stroke: none;
-  font-family: 'Fira Mono', monospace;
-  font-size: 14px;
+  font-family: Instrument, sans-serif;
+  font-size: 16.8px;
 }
 #schematic .secondary {
   fill: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 .conditions {
   min-width: 0;
@@ -208,12 +208,12 @@ main {
 }
 .corners button {
   padding: 7px 4px;
-  font-size: 17px;
+  font-size: 18.5px;
   font-weight: 600;
 }
 .corners span {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--muted);
 }
@@ -227,17 +227,17 @@ main {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .condition-fields select {
   padding: 5px 22px 5px 8px;
-  font-family: 'Fira Mono', monospace;
-  font-size: 13px;
+  font-family: Instrument, sans-serif;
+  font-size: 15.6px;
 }
 .condition-fields small {
   display: block;
   width: 100%;
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .plot-toolbar {
@@ -246,7 +246,7 @@ main {
   gap: 20px;
   padding: 14px 24px;
   border-bottom: 1px solid var(--line);
-  font-size: 13px;
+  font-size: 15.6px;
 }
 .tabs,
 #zoom-controls {
@@ -269,7 +269,7 @@ main {
   gap: 8px;
   margin-left: auto;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 .legend i {
   display: inline-block;
@@ -305,7 +305,7 @@ canvas {
   gap: 16px;
   padding: 10px 26px 17px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15.6px;
   border-bottom: 1px solid var(--line);
 }
 .cursor-row input {
@@ -315,7 +315,7 @@ canvas {
 }
 .cursor-row output {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
   min-width: 290px;
   text-align: right;
@@ -332,32 +332,32 @@ canvas {
   gap: 2px;
 }
 .readouts span {
-  font-size: 13px;
+  font-size: 15.6px;
   color: var(--muted);
 }
 .readouts strong {
   font:
-    25px 'Fira Mono',
+    25px Instrument, sans-serif,
     monospace;
   font-weight: 400;
-  letter-spacing: -1px;
+  letter-spacing: 0;
   margin: 5px 0;
 }
 .readouts small {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.5;
 }
 .gate-readout strong {
-  font-size: 19px;
+  font-size: 18.5px;
   color: var(--green);
 }
 .failure {
   margin: 0;
   padding: 14px 26px;
-  border-top: 1px solid #775147;
+  border-top: 1px solid #cbc6d8;
   color: var(--red);
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.7;
 }
 footer {
@@ -367,7 +367,7 @@ footer {
   gap: 20px;
   padding-top: 16px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.6;
 }
 .exports {
@@ -379,12 +379,12 @@ footer {
   color: var(--orange);
 }
 .exports a[aria-disabled='true'] {
-  color: #737c6a;
+  color: #cbc6d8;
 }
 dialog {
-  background: #1b1e19;
+  background: #ffffff;
   color: var(--text);
-  border: 1px solid #66705a;
+  border: 1px solid #cbc6d8;
   border-radius: 3px;
   padding: 26px;
   width: min(560px, calc(100% - 32px));
@@ -393,7 +393,7 @@ dialog {
   box-shadow: 0 20px 80px #000a;
 }
 dialog::backdrop {
-  background: #070b06b8;
+  background: #ffffffb8;
   backdrop-filter: blur(3px);
 }
 body:has(dialog[open]) {
@@ -413,23 +413,23 @@ h2 {
 }
 h3 {
   font-weight: 500;
-  font-size: 18px;
+  font-size: 18.5px;
 }
 dialog form > label {
   display: grid;
   gap: 8px;
   margin: 20px 0;
-  font-size: 14px;
+  font-size: 16.8px;
 }
 .selected-condition {
   font:
-    13px 'Fira Mono',
+    15.6px Instrument, sans-serif,
     monospace;
   line-height: 1.8;
   color: var(--orange);
 }
 .notice {
-  font-size: 14px;
+  font-size: 16.8px;
   line-height: 1.7;
   color: var(--muted);
 }
@@ -439,7 +439,7 @@ dialog form > label {
   flex-wrap: wrap;
 }
 #job-feedback {
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--orange);
   min-height: 24px;
   line-height: 1.6;
@@ -466,7 +466,7 @@ dialog form > label {
 .run small {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 15px;
 }
 #source {
   width: min(800px, calc(100% - 32px));
@@ -475,15 +475,15 @@ dl {
   margin: 0;
 }
 dt {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  text-transform: none;
+  letter-spacing: 0;
   margin-top: 17px;
 }
 dd {
   font:
-    12px 'Fira Mono',
+    15px Instrument, sans-serif,
     monospace;
   margin: 6px 0;
   overflow-wrap: anywhere;
@@ -493,10 +493,10 @@ pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font:
-    12px/1.6 'Fira Mono',
+    15px/1.6 Instrument, sans-serif,
     monospace;
   color: var(--muted);
-  background: #141710;
+  background: #ffffff;
   padding: 18px;
 }
 .surface-head {
@@ -510,13 +510,13 @@ pre {
   font-size: 22px;
 }
 .surface-head label {
-  font-size: 14px;
+  font-size: 16.8px;
   margin-left: auto;
 }
 .surface-head p {
   width: 100%;
   margin: 0;
-  font-size: 14px;
+  font-size: 16.8px;
   color: var(--muted);
 }
 #surface {
@@ -530,7 +530,7 @@ pre {
   align-self: center;
   justify-self: center;
   font:
-    13px 'Fira Mono',
+    15.6px Instrument, sans-serif,
     monospace;
   color: var(--muted);
 }
@@ -542,13 +542,13 @@ pre {
   gap: 5px;
   color: var(--text);
   font:
-    21px 'Fira Mono',
+    21px Instrument, sans-serif,
     monospace;
-  background: #30251d;
-  border: 1px solid #755338;
+  background: #fbeee9;
+  border: 1px solid #cbc6d8;
 }
 .surface-cell small {
-  font-size: 12px;
+  font-size: 15px;
   color: var(--muted);
 }
 .surface-cell[aria-pressed='true'] {
@@ -556,7 +556,7 @@ pre {
   outline-offset: 1px;
 }
 .surface-cell:disabled {
-  background: #22261f;
+  background: #ffffff;
 }
 [hidden] {
   display: none !important;
@@ -578,7 +578,7 @@ pre {
     gap: 10px;
   }
   .condition-fields label {
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .provider {
     display: none;
@@ -674,7 +674,7 @@ pre {
     width: 100%;
     flex: auto;
     gap: 5px;
-    font-size: 13px;
+    font-size: 15.6px;
   }
   nav button,
   nav a {
@@ -684,7 +684,7 @@ pre {
     padding: 14px 16px 24px;
   }
   .statusline {
-    font-size: 12px;
+    font-size: 15px;
     align-items: flex-start;
     flex-wrap: wrap;
     gap: 4px;
@@ -695,11 +695,11 @@ pre {
     gap: 10px;
   }
   .cell-choice select {
-    font-size: 13px;
+    font-size: 15.6px;
     padding: 7px 20px 7px 7px;
   }
   #cell-name {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.5;
   }
   #schematic {
@@ -716,16 +716,16 @@ pre {
   }
   .condition-fields label {
     max-width: 50%;
-    font-size: 13px;
+    font-size: 15.6px;
   }
   .corners span {
-    font-size: 12px;
+    font-size: 15px;
   }
   .plot-toolbar {
     padding: 11px 12px;
   }
   .plot-toolbar button {
-    font-size: 13px;
+    font-size: 15.6px;
     padding: 6px 9px;
   }
   .legend {
@@ -745,7 +745,7 @@ pre {
     gap: 8px;
   }
   .cursor-row output {
-    font-size: 12px;
+    font-size: 15px;
     line-height: 1.8;
   }
   .readouts {
@@ -756,10 +756,10 @@ pre {
     font-size: 21px;
   }
   .readouts small {
-    font-size: 12px;
+    font-size: 15px;
   }
   .gate-readout strong {
-    font-size: 16px;
+    font-size: 18.5px;
   }
   .exports {
     gap: 12px 22px;
@@ -774,13 +774,13 @@ pre {
     min-height: 280px;
   }
   .surface-cell {
-    font-size: 15px;
+    font-size: 18px;
     min-height: 70px;
     flex-direction: column;
     gap: 4px;
   }
   .surface-label {
-    font-size: 12px;
+    font-size: 15px;
   }
   dialog {
     padding: 20px;
@@ -816,7 +816,7 @@ pre {
   margin: 0 28px 20px;
   color: var(--muted);
   font:
-    12px/1.7 'Fira Mono',
+    15px/1.7 Instrument, sans-serif,
     monospace;
 }
 .surface-scale::before {
@@ -830,8 +830,8 @@ pre {
 button.surface-cell:not(:disabled),
 button.surface-cell[aria-pressed='true']:not(:disabled) {
   background: hsl(28 52% var(--delay-lightness, 19%));
-  color: var(--delay-text, #fff4e5);
-  border-color: #bd895b;
+  color: var(--delay-text, #1c1a33);
+  border-color: #c23f2a;
 }
 .surface-cell small {
   color: inherit;
@@ -847,12 +847,44 @@ button.surface-cell[aria-pressed='true']:not(:disabled) {
     height: 126px;
   }
   #schematic text {
-    font-size: 19px;
+    font-size: 18.5px;
   }
   #schematic .secondary {
-    font-size: 17px;
+    font-size: 18.5px;
   }
   .surface-scale {
     margin: 0 13px 16px;
   }
+}
+
+header { background: #cf4630; color: #fff; border-bottom: 0; position: relative; }
+header a, header .brand span, header .primary { color: #fff; }
+header button { background: transparent; border: 2px solid #fff; color: #fff; }
+header button:hover, header button[aria-pressed='true'] { background: #fff; color: #1c1a33; border-color: #fff; }
+header .primary { background: #ffd23f; border-color: #ffd23f; color: #1c1a33; }
+header :focus-visible { outline-color: #ffd23f; }
+.brand, h1, h2 { font-family: Graduate, serif; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.brand { font-size: 32px; }
+.brand span { font: 500 16px Instrument, sans-serif; margin-top: 4px; }
+
+body { border-bottom: 12px solid #4b9b3c; }
+.instrument { border: 0; }
+#schematic { stroke: #1c1a33; stroke-width: 3; }
+#schematic text { font-size: 16px; font-weight: 600; }
+button[aria-pressed='true'] { background: #1c1a33; color: #fff; border-color: #1c1a33; }
+.corners button[aria-pressed='true'] span { color: #fff; }
+.primary { background: #ffd23f; border-color: #ffd23f; color: #1c1a33; }
+.readouts strong { font: 700 28px Instrument, sans-serif; }
+.legend .input { background: #1b7fb0; height: 4px; }
+.legend .output { background: #cf4630; height: 4px; }
+.surface-scale::before { background: linear-gradient(90deg, hsl(8 62% 94%), hsl(8 62% 44%)); }
+button.surface-cell:not(:disabled), button.surface-cell[aria-pressed='true']:not(:disabled) {
+  background: hsl(8 62% var(--delay-lightness, 94%)); color: var(--delay-text, #1c1a33); border-color: #fff;
+}
+button.surface-cell[aria-pressed='true']:not(:disabled) { outline: 4px solid #1c1a33; }
+
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; gap: 12px; }
+  header nav { flex-wrap: wrap; margin: 0; }
+  header nav button, header nav a { padding: 8px 10px; }
 }

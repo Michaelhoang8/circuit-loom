@@ -102,7 +102,7 @@ function graph(values) {
       const path = svg('path', {
         d: `M ${startX} ${startY} C ${startX + 35} ${startY}, ${endX - 35} ${endY}, ${endX} ${endY}`,
         fill: 'none',
-        stroke: values[dep] ? '#ef9a62' : '#798471',
+        stroke: values[dep] ? '#c23f2a' : '#8d86a6',
         'stroke-width': values[dep] ? 2 : 1,
         'stroke-dasharray': n.type === 'dff' ? '4 4' : 'none',
         class: 'wire',
@@ -129,8 +129,8 @@ function graph(values) {
         width: 110,
         height: 46,
         rx: n.type === 'dff' ? 2 : 8,
-        fill: values[n.id] ? '#403426' : '#1b1e19',
-        stroke: values[n.id] ? '#ef9a62' : '#798471',
+        fill: values[n.id] ? '#cbc6d8' : '#ffffff',
+        stroke: values[n.id] ? '#c23f2a' : '#8d86a6',
       }),
       svg('text', { x: p.x + 10, y: p.y + 18 }, n.id),
       svg('text', { x: p.x + 10, y: p.y + 34, class: 'kind' }, n.type.toUpperCase()),
@@ -168,7 +168,7 @@ function wave() {
         y1: 22,
         x2: left + i * cell,
         y2: height,
-        stroke: '#353c30',
+        stroke: '#cbc6d8',
       }),
     );
   });
@@ -184,7 +184,7 @@ function wave() {
       path += ` L ${x} ${y + (previous ? 0 : 20)} L ${x} ${y + (value ? 0 : 20)} L ${x + cell} ${y + (value ? 0 : 20)}`;
       previous = value;
     }
-    frag.append(svg('path', { d: path, fill: 'none', stroke: '#ef9a62', 'stroke-width': 2 }));
+    frag.append(svg('path', { d: path, fill: 'none', stroke: '#c23f2a', 'stroke-width': 2 }));
   });
   canvas.replaceChildren(frag);
   $('trace-info').textContent = trace.length

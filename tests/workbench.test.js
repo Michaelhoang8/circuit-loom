@@ -133,7 +133,7 @@ test('actual readout rendering labels the selected edge and native recording dur
   vm.createContext(context);
   vm.runInContext(body, context);
   context.render();
-  assert.equal(node('full-window').textContent, '1.05 ns window');
+  assert.equal(node('full-window').textContent, '1.05 ns');
   assert.equal(node('delay').textContent, '—');
   point.requested_stop_s = 8e-9;
   point.metrics = {
@@ -145,10 +145,10 @@ test('actual readout rendering labels the selected edge and native recording dur
   };
   context.state.edge = 'rise';
   context.render();
-  assert.equal(node('full-window').textContent, '8 ns cycle');
+  assert.equal(node('full-window').textContent, 'Whole 8 ns');
   assert.equal(node('edge').value, 'delay_rise_ps');
   assert.equal(node('delay').textContent, '103.86 ps');
-  assert.match(node('delay-label').textContent, /rising output/);
+  assert.match(node('delay-label').textContent, /turning on/);
 });
 
 test('voltage axis includes modeled undershoot, overshoot and rails with padding', () => {
