@@ -40,7 +40,7 @@ There’s also a small [logic bench](docs/LEGACY.md) at `/legacy`, where you can
 - Wires only store charge here. Real ones also resist the current, which slows things down more.
 - The relay races one direction only: the first input goes from off to on.
 - The races used ngspice 42 and the bench uses 47. Their solo times agree within about 1%.
-- More: [how it’s built](docs/ARCHITECTURE.md), [how to run it](docs/RUNBOOK.md), [where the models come from](docs/PROVENANCE.md), [what the checks cover](docs/CI.md).
+- More: [how it’s built](docs/ARCHITECTURE.md), [how to run it](docs/RUNBOOK.md) and [where the models come from](docs/PROVENANCE.md).
 
 </details>
 

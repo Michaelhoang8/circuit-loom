@@ -3,7 +3,6 @@ sources/sky130/** -text -whitespace
 sources/ngspice/COPYING -text -whitespace
 web/fonts/** -text -whitespace
 studies/** -text -whitespace
-evidence/lifecycle/** -text -whitespace
 *.gz -text
 *.sqlite -text
 *.png -text
